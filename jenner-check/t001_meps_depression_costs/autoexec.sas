@@ -1,0 +1,71 @@
+/* cap input rows for the captured run */
+options obs=100;
+
+/* sample stand-in for the MEPS public-use files the script reads from library MEPS */
+options dlcreatedir;
+libname meps "./meps_sample";
+%macro mkmeps;
+  %do y=2004 %to 2005;
+    %let yy=%substr(&y,3,2);
+    %if &y = 2004 %then %let ed=EDUCYEAR; %else %let ed=EDUCYR;
+    %if &y >= 2007 %then %let a=X; %else %let a=X53;
+    data meps.full_&y;
+      do i=1 to 30;
+        DUPERSID=put(&y*1000+i,z7.);
+        AGE&yy.X = 15 + mod(i*7,60);
+        SEX = 1+mod(i,2);
+        RACETHNX = 1+mod(i,4);
+        MARRY&yy.X = 1+mod(i,5);
+        &ed. = 6 + mod(i*3,11);
+        INSCOV&yy = 1+mod(i,3);
+        MSA&yy = mod(i,2);
+        REGION&yy = 1+mod(i,4);
+        POVCAT&yy = 1+mod(i,5);
+        HIBPD&a. = 1+mod(i,2);
+        CHDD&a. = 1+(mod(i,7)=0);
+        ANGID&a. = 1+(mod(i,11)=0);
+        MID&a. = 1+(mod(i,13)=0);
+        OHRTD&a. = 1+(mod(i,9)=0);
+        STRKD&a. = 1+(mod(i,8)=0);
+        EMPHD&a. = 1+(mod(i,10)=0);
+        JTPAIN53 = 1+mod(i,2);
+        ARTHD&a. = 1+(mod(i,3)=0);
+        ASTHD&a. = 1+(mod(i,5)=0);
+        DIABD&a. = 1+(mod(i,4)=0);
+        ENDRFY&yy = &y + (mod(i,2)=0 and &y<2011)*0;
+        PHQ242 = mod(i,7);
+        PERWT&yy.F = 10000 + i*500;
+        VARPSU = 1+mod(floor(i/2),2);
+        VARSTR = 1000+mod(i,2);
+        output;
+      end;
+      drop i;
+    run;
+    data meps.cond_&y;
+      do i=1 to 30;
+        DUPERSID=put(&y*1000+i,z7.);
+        ICD9CODX = 250; output;
+        if mod(i,3)=0 then do; ICD9CODX = 296; output; end;
+        if mod(i,5)=0 then do; ICD9CODX = 311; output; end;
+      end;
+      drop i;
+    run;
+    %let ex1=ob; %let ex2=op; %let ex3=er; %let ex4=ip; %let ex5=rx; %let ex6=dv; %let ex7=hh; %let ex8=om;
+    %do c=1 %to 8;
+      data meps.&&ex&c.._&y;
+        do i=1 to 30;
+          if mod(i+&c,3)>0 then do;
+            DUPERSID=put(&y*1000+i,z7.);
+            &&ex&c..XP&yy.X = 25*&c + i*3;
+            output;
+          end;
+        end;
+        drop i;
+      run;
+    %end;
+  %end;
+%mend mkmeps;
+%mkmeps
+
+/* the domain plots are not needed for the captured run */
+ods graphics off;

@@ -1,0 +1,22 @@
+{
+  "_captured_at": "2026-12-16T11:30:32.254519Z",
+  "_captured_run_id": "r_9af3bc0cfaf142efae4f1999b20b72f0",
+  "status": "ok",
+  "exit_code": 1,
+  "log_contains": [
+    "NOTE: The data set WORK.FINAL has 60 observations and 35 variables.",
+    "NOTE: The data set WORK.TOL_MEANS has 7 observations and 10 variables.",
+    "NOTE: The data set WORK.FINAL_2005 has 30 observations and 34 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [
+      "The variable dep_cat in the DROP, KEEP, or RENAME list has never been referenced.",
+      "The variable dep_cat in the DROP, KEEP, or RENAME list has never been referenced."
+    ],
+    "runtime_warnings": []
+  }
+}

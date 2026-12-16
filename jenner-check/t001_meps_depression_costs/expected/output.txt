@@ -1,0 +1,1142 @@
+                                                                  The Jenner System                           11:30 Wednesday, December 16, 2026     1
+
+
+             Obs    DUPERSID    PHQ242    VARPSU    VARSTR    Age_cat       Marital_stat              Edu_cat           Econ_stat
+
+               1    2004001        1         1       1001     2.18-44      2.Non-married        2.High school    1.Poor/Near Poor
+               2    2004002        2         2       1000     2.18-44      2.Non-married        2.High school        2.Low-income
+               3    2004003        3         2       1001     2.18-44      2.Non-married    3.College or more     3.Middle-income
+               4    2004004        4         1       1000     2.18-44    3.Never married      1.< High school       4.High-income
+               5    2004005        5         1       1001     3.45-64          1.Married        2.High school    1.Poor/Near Poor
+               6    2004006        6         2       1000     3.45-64      2.Non-married        2.High school    1.Poor/Near Poor
+               7    2004007        0         2       1001     3.45-64      2.Non-married    3.College or more        2.Low-income
+               8    2004008        1         1       1000     4.65-85      2.Non-married      1.< High school     3.Middle-income
+               9    2004009        2         1       1001     2.18-44    3.Never married        2.High school       4.High-income
+              10    2004010        3         2       1000     2.18-44          1.Married    3.College or more    1.Poor/Near Poor
+              11    2004011        4         2       1001     2.18-44      2.Non-married      1.< High school    1.Poor/Near Poor
+              12    2004012        5         1       1000     2.18-44      2.Non-married        2.High school        2.Low-income
+              13    2004013        6         1       1001     3.45-64      2.Non-married        2.High school     3.Middle-income
+              14    2004014        0         2       1000     3.45-64    3.Never married    3.College or more       4.High-income
+              15    2004015        1         2       1001     3.45-64          1.Married      1.< High school    1.Poor/Near Poor
+              16    2004016        2         1       1000     4.65-85      2.Non-married        2.High school    1.Poor/Near Poor
+              17    2004017        3         1       1001     4.65-85      2.Non-married        2.High school        2.Low-income
+              18    2004018        4         2       1000     2.18-44      2.Non-married    3.College or more     3.Middle-income
+              19    2004019        5         2       1001     2.18-44    3.Never married      1.< High school       4.High-income
+
+                                                                    Joint_                                            in_
+             Obs    Hypertension      CVD    Stroke    Emphysema     pain     Arthritis    Asthma       Year_cat     samp      Gender
+
+               1         0.NO       1.Yes     1.Yes      1.Yes        0.NO      1.Yes       1.Yes    1.2004/2005    1.Yes    2.Female
+               2        1.Yes       1.Yes     1.Yes      1.Yes       1.Yes      1.Yes       1.Yes    1.2004/2005    1.Yes      1.Male
+               3         0.NO       1.Yes     1.Yes      1.Yes        0.NO       0.NO       1.Yes    1.2004/2005    1.Yes    2.Female
+               4        1.Yes       1.Yes     1.Yes      1.Yes       1.Yes      1.Yes       1.Yes    1.2004/2005     0.No      1.Male
+               5         0.NO       1.Yes     1.Yes      1.Yes        0.NO      1.Yes        0.NO    1.2004/2005    1.Yes    2.Female
+               6        1.Yes       1.Yes     1.Yes      1.Yes       1.Yes       0.NO       1.Yes    1.2004/2005    1.Yes      1.Male
+               7         0.NO       1.Yes     1.Yes      1.Yes        0.NO      1.Yes       1.Yes    1.2004/2005    1.Yes    2.Female
+               8        1.Yes       1.Yes      0.NO      1.Yes       1.Yes      1.Yes       1.Yes    1.2004/2005     0.No      1.Male
+               9         0.NO       1.Yes     1.Yes      1.Yes        0.NO       0.NO       1.Yes    1.2004/2005    1.Yes    2.Female
+              10        1.Yes       1.Yes     1.Yes       0.NO       1.Yes      1.Yes        0.NO    1.2004/2005    1.Yes      1.Male
+              11         0.NO       1.Yes     1.Yes      1.Yes        0.NO      1.Yes       1.Yes    1.2004/2005    1.Yes    2.Female
+              12        1.Yes       1.Yes     1.Yes      1.Yes       1.Yes       0.NO       1.Yes    1.2004/2005     0.No      1.Male
+              13         0.NO       1.Yes     1.Yes      1.Yes        0.NO      1.Yes       1.Yes    1.2004/2005    1.Yes    2.Female
+              14        1.Yes       1.Yes     1.Yes      1.Yes       1.Yes      1.Yes       1.Yes    1.2004/2005    1.Yes      1.Male
+              15         0.NO       1.Yes     1.Yes      1.Yes        0.NO       0.NO        0.NO    1.2004/2005    1.Yes    2.Female
+              16        1.Yes       1.Yes      0.NO      1.Yes       1.Yes      1.Yes       1.Yes    1.2004/2005     0.No      1.Male
+              17         0.NO       1.Yes     1.Yes      1.Yes        0.NO      1.Yes       1.Yes    1.2004/2005    1.Yes    2.Female
+              18        1.Yes       1.Yes     1.Yes      1.Yes       1.Yes       0.NO       1.Yes    1.2004/2005    1.Yes      1.Male
+              19         0.NO       1.Yes     1.Yes      1.Yes        0.NO      1.Yes       1.Yes    1.2004/2005    1.Yes    2.Female
+
+
+             Obs         Region      Insurance         MSA    PERWT                         Race    dep     adj_ob     adj_er     adj_ip
+
+               1      2.Midwest       2.Public       1.MSA    10500         2.Black-Not Hispanic     0      34.804     96.954    128.029
+               2        3.South    3.Uninsured    0.No_MSA    11000         3.Asian-Not Hispanic     0       0.000    100.683      0.000
+               3         4.West      1.Private       1.MSA    11500    4.Other Race/Not Hispanic     1      42.262      0.000    135.487
+               4    1.Northeast       2.Public    0.No_MSA    12000                  1. Hispanic     0      45.991    108.141    139.216
+               5      2.Midwest    3.Uninsured       1.MSA    12500         2.Black-Not Hispanic     1       0.000    111.870      0.000
+               6        3.South      1.Private    0.No_MSA    13000         3.Asian-Not Hispanic     1      53.449      0.000    146.674
+               7         4.West       2.Public       1.MSA    13500    4.Other Race/Not Hispanic     0      57.178    119.328    150.403
+               8    1.Northeast    3.Uninsured    0.No_MSA    14000                  1. Hispanic     0       0.000    123.057      0.000
+               9      2.Midwest      1.Private       1.MSA    14500         2.Black-Not Hispanic     1      64.636      0.000    157.861
+              10        3.South       2.Public    0.No_MSA    15000         3.Asian-Not Hispanic     1      68.365    130.515    161.590
+              11         4.West    3.Uninsured       1.MSA    15500    4.Other Race/Not Hispanic     0       0.000    134.244      0.000
+              12    1.Northeast      1.Private    0.No_MSA    16000                  1. Hispanic     1      75.823      0.000    169.048
+              13      2.Midwest       2.Public       1.MSA    16500         2.Black-Not Hispanic     0      79.552    141.702    172.777
+              14        3.South    3.Uninsured    0.No_MSA    17000         3.Asian-Not Hispanic     0       0.000    145.431      0.000
+              15         4.West      1.Private       1.MSA    17500    4.Other Race/Not Hispanic     2      87.010      0.000    180.235
+              16    1.Northeast       2.Public    0.No_MSA    18000                  1. Hispanic     0      90.739    152.889    183.964
+              17      2.Midwest    3.Uninsured       1.MSA    18500         2.Black-Not Hispanic     0       0.000    156.618      0.000
+              18        3.South      1.Private    0.No_MSA    19000         3.Asian-Not Hispanic     1      98.197      0.000    191.422
+              19         4.West       2.Public       1.MSA    19500    4.Other Race/Not Hispanic     0     101.926    164.076    195.151
+
+                                                                                                                   prob_
+             Obs     adj_rx     adj_dv     adj_op     adj_hh     adj_om                      dep_cat      Total     flag
+
+               1      0.000    190.179      0.000    221.254      0.000              1.No depression     671.22      1
+               2    162.833    193.908     69.608      0.000    256.058              1.No depression     783.09      1
+               3    166.562      0.000     73.337    228.712    259.787     4.Symptomatic depression     906.15      1
+               4      0.000    201.366      0.000    232.441      0.000    2.Unrecognized depression     727.16      1
+               5    174.020    205.095     80.795      0.000    267.245     4.Symptomatic depression     839.03      1
+               6    177.749      0.000     84.524    239.899    270.974     4.Symptomatic depression     973.27      1
+               7      0.000    212.553      0.000    243.628      0.000              1.No depression     783.09      1
+               8    185.207    216.282     91.982      0.000    278.432              1.No depression     894.96      1
+               9    188.936      0.000     95.711    251.086    282.161    3.Asymptomatic depression    1040.39      1
+              10      0.000    223.740      0.000    254.815      0.000     4.Symptomatic depression     839.03      1
+              11    196.394    227.469    103.169      0.000    289.619    2.Unrecognized depression     950.90      1
+              12    200.123      0.000    106.898    262.273    293.348     4.Symptomatic depression    1107.51      1
+              13      0.000    234.927      0.000    266.002      0.000    2.Unrecognized depression     894.96      1
+              14    207.581    238.656    114.356      0.000    300.806              1.No depression    1006.83      1
+              15    211.310      0.000    118.085    273.460    304.535    3.Asymptomatic depression    1174.64      1
+              16      0.000    246.114      0.000    277.189      0.000              1.No depression     950.90      1
+              17    218.768    249.843    125.543      0.000    311.993    2.Unrecognized depression    1062.77      1
+              18    222.497      0.000    129.272    284.647    315.722     4.Symptomatic depression    1241.76      1
+              19      0.000    257.301      0.000    288.376      0.000    2.Unrecognized depression    1006.83      1
+
+
+                                                                  The Jenner System                           11:30 Wednesday, December 16, 2026     2
+
+                                                              Obs    DUPERSID     adj_ob
+
+                                                                1    2004001      34.804
+                                                                2    2004003      42.262
+                                                                3    2004004      45.991
+                                                                4    2004006      53.449
+                                                                5    2004007      57.178
+                                                                6    2004009      64.636
+                                                                7    2004010      68.365
+                                                                8    2004012      75.823
+                                                                9    2004013      79.552
+                                                               10    2004015      87.010
+                                                               11    2004016      90.739
+                                                               12    2004018      98.197
+                                                               13    2004019     101.926
+                                                               14    2004021     109.384
+                                                               15    2004022     113.113
+                                                               16    2004024     120.571
+                                                               17    2004025     124.300
+                                                               18    2004027     131.758
+                                                               19    2004028     135.487
+
+
+                                                                  The Jenner System                           11:30 Wednesday, December 16, 2026     3
+
+
+                                                               The SURVEYFREQ Procedure
+
+  Data Summary
+
+  Number of Strata              2
+  Number of Clusters            4
+  Number of Observations       60
+  Sum of Weights          1065000
+
+  Table of Age_cat by dep_cat
+  Controlling for in_samp=0.No
+
+                                                           Std Err             Std Err
+                                                Weighted    of Wgt                  of
+Age_cat  dep_cat                    Frequency  Frequency      Freq   Percent   Percent
+--------------------------------------------------------------------------------------
+1.0-17   1.No depression                    0    0.00000   0.00000    0.0000    0.0000
+         2.Unrecognized depression          2      46000     46000   15.4362   26.1069
+         3.Asymptomatic depression          0    0.00000   0.00000    0.0000    0.0000
+         4.Symptomatic depression           0    0.00000   0.00000    0.0000    0.0000
+         Total                              2      46000     46000   15.4362   26.1069
+2.18-44  1.No depression                    2      48000     48000   16.1074    4.9727
+         2.Unrecognized depression          2      24000     24000    8.0537    2.4864
+         3.Asymptomatic depression          0    0.00000   0.00000    0.0000    0.0000
+         4.Symptomatic depression           4      72000     72000   24.1611    7.4591
+         Total                              8     144000    144000   48.3221   14.9182
+3.45-64  1.No depression                    0    0.00000   0.00000    0.0000    0.0000
+         2.Unrecognized depression          0    0.00000   0.00000    0.0000    0.0000
+         3.Asymptomatic depression          0    0.00000   0.00000    0.0000    0.0000
+         4.Symptomatic depression           2      44000     44000   14.7651    4.5584
+         Total                              2      44000     44000   14.7651    4.5584
+4.65-85  1.No depression                    4      64000     64000   21.4765    6.6303
+         2.Unrecognized depression          0    0.00000   0.00000    0.0000    0.0000
+         3.Asymptomatic depression          0    0.00000   0.00000    0.0000    0.0000
+         4.Symptomatic depression           0    0.00000   0.00000    0.0000    0.0000
+         Total                              4      64000     64000   21.4765    6.6303
+Total    1.No depression                    6     112000    112000   37.5839   11.6031
+         2.Unrecognized depression          4      70000     22000   23.4899   23.6206
+         3.Asymptomatic depression          0    0.00000   0.00000    0.0000    0.0000
+         4.Symptomatic depression           6     116000    116000   38.9262   12.0175
+         Total                             16     298000    206000  100.0000
+--------------------------------------------------------------------------------------
+
+  Table of Age_cat by dep_cat
+  Controlling for in_samp=1.Yes
+
+                                                           Std Err             Std Err
+                                                Weighted    of Wgt                  of
+Age_cat  dep_cat                    Frequency  Frequency      Freq   Percent   Percent
+--------------------------------------------------------------------------------------
+1.0-17   1.No depression                    0    0.00000   0.00000    0.0000    0.0000
+         2.Unrecognized depression          0    0.00000   0.00000    0.0000    0.0000
+         3.Asymptomatic depression          0    0.00000   0.00000    0.0000    0.0000
+         4.Symptomatic depression           0    0.00000   0.00000    0.0000    0.0000
+         Total                              0    0.00000   0.00000    0.0000    0.0000
+2.18-44  1.No depression                    6      92000     73376   11.9948    8.6279
+         2.Unrecognized depression          4      70000     70000    9.1265    9.9679
+         3.Asymptomatic depression          4      70000     70000    9.1265    9.1737
+         4.Symptomatic depression           8     138000     97591   17.9922   10.4461
+         Total                             22     370000     90000   48.2399    4.1232
+3.45-64  1.No depression                    8     146000    103325   19.0352   10.7300
+         2.Unrecognized depression          2      33000     33000    4.3025    4.3247
+         3.Asymptomatic depression          4      85000     61033   11.0821    5.9016
+         4.Symptomatic depression           4      51000     36069    6.6493    3.2260
+         Total                             18     315000    159101   41.0691   10.5396
+4.65-85  1.No depression                    0    0.00000   0.00000    0.0000    0.0000
+         2.Unrecognized depression          2      37000     37000    4.8240    4.8489
+         3.Asymptomatic depression          0    0.00000   0.00000    0.0000    0.0000
+         4.Symptomatic depression           2      45000     45000    5.8670    5.8973
+         Total                              4      82000     82000   10.6910   10.7463
+Total    1.No depression                   14     238000     98000   31.0300    3.3053
+         2.Unrecognized depression          8     140000   0.00000   18.2529    5.8190
+         3.Asymptomatic depression          8     155000     61033   20.2086    3.6439
+         4.Symptomatic depression          14     234000     94000   30.5085    2.9754
+         Total                             44     767000    244518  100.0000
+--------------------------------------------------------------------------------------
+
+  Table of Gender by dep_cat
+  Controlling for in_samp=0.No
+
+                                                            Std Err             Std Err
+                                                 Weighted    of Wgt                  of
+Gender    dep_cat                    Frequency  Frequency      Freq   Percent   Percent
+---------------------------------------------------------------------------------------
+1.Male    1.No depression                    6     112000    112000   37.5839   11.6031
+          2.Unrecognized depression          4      70000     22000   23.4899   23.6206
+          3.Asymptomatic depression          0    0.00000   0.00000    0.0000    0.0000
+          4.Symptomatic depression           6     116000    116000   38.9262   12.0175
+          Total                             16     298000    206000  100.0000    0.0000
+2.Female  1.No depression                    0    0.00000   0.00000    0.0000    0.0000
+          2.Unrecognized depression          0    0.00000   0.00000    0.0000    0.0000
+          3.Asymptomatic depression          0    0.00000   0.00000    0.0000    0.0000
+          4.Symptomatic depression           0    0.00000   0.00000    0.0000    0.0000
+          Total                              0    0.00000   0.00000    0.0000    0.0000
+Total     1.No depression                    6     112000    112000   37.5839   11.6031
+          2.Unrecognized depression          4      70000     22000   23.4899   23.6206
+          3.Asymptomatic depression          0    0.00000   0.00000    0.0000    0.0000
+          4.Symptomatic depression           6     116000    116000   38.9262   12.0175
+          Total                             16     298000    206000  100.0000
+---------------------------------------------------------------------------------------
+
+  Table of Gender by dep_cat
+  Controlling for in_samp=1.Yes
+
+                                                            Std Err             Std Err
+                                                 Weighted    of Wgt                  of
+Gender    dep_cat                    Frequency  Frequency      Freq   Percent   Percent
+---------------------------------------------------------------------------------------
+1.Male    1.No depression                    6      98000     98000   12.7771    8.7651
+          2.Unrecognized depression          0    0.00000   0.00000    0.0000    0.0000
+          3.Asymptomatic depression          2      50000     50000    6.5189    4.4720
+          4.Symptomatic depression           6      94000     94000   12.2555    8.4074
+          Total                             14     242000    242000   31.5515   21.6445
+2.Female  1.No depression                    8     140000   0.00000   18.2529    5.8190
+          2.Unrecognized depression          8     140000   0.00000   18.2529    5.8190
+          3.Asymptomatic depression          6     105000     35000   13.6897    5.8454
+          4.Symptomatic depression           8     140000   0.00000   18.2529    5.8190
+          Total                             30     525000     35000   68.4485   21.6445
+Total     1.No depression                   14     238000     98000   31.0300    3.3053
+          2.Unrecognized depression          8     140000   0.00000   18.2529    5.8190
+          3.Asymptomatic depression          8     155000     61033   20.2086    3.6439
+          4.Symptomatic depression          14     234000     94000   30.5085    2.9754
+          Total                             44     767000    244518  100.0000
+---------------------------------------------------------------------------------------
+
+  Table of Race by dep_cat
+  Controlling for in_samp=0.No
+
+                                                                             Std Err             Std Err
+                                                                  Weighted    of Wgt                  of
+Race                       dep_cat                    Frequency  Frequency      Freq   Percent   Percent
+--------------------------------------------------------------------------------------------------------
+1. Hispanic                1.No depression                    6     112000    112000   37.5839   11.6031
+                           2.Unrecognized depression          2      24000     24000    8.0537    2.4864
+                           3.Asymptomatic depression          0    0.00000   0.00000    0.0000    0.0000
+                           4.Symptomatic depression           6     116000    116000   38.9262   12.0175
+                           Total                             14     252000    252000   84.5638   26.1069
+2.Black-Not Hispanic       1.No depression                    0    0.00000   0.00000    0.0000    0.0000
+                           2.Unrecognized depression          0    0.00000   0.00000    0.0000    0.0000
+                           3.Asymptomatic depression          0    0.00000   0.00000    0.0000    0.0000
+                           4.Symptomatic depression           0    0.00000   0.00000    0.0000    0.0000
+                           Total                              0    0.00000   0.00000    0.0000    0.0000
+3.Asian-Not Hispanic       1.No depression                    0    0.00000   0.00000    0.0000    0.0000
+                           2.Unrecognized depression          2      46000     46000   15.4362   26.1069
+                           3.Asymptomatic depression          0    0.00000   0.00000    0.0000    0.0000
+                           4.Symptomatic depression           0    0.00000   0.00000    0.0000    0.0000
+                           Total                              2      46000     46000   15.4362   26.1069
+4.Other Race/Not Hispanic  1.No depression                    0    0.00000   0.00000    0.0000    0.0000
+                           2.Unrecognized depression          0    0.00000   0.00000    0.0000    0.0000
+                           3.Asymptomatic depression          0    0.00000   0.00000    0.0000    0.0000
+                           4.Symptomatic depression           0    0.00000   0.00000    0.0000    0.0000
+                           Total                              0    0.00000   0.00000    0.0000    0.0000
+Total                      1.No depression                    6     112000    112000   37.5839   11.6031
+                           2.Unrecognized depression          4      70000     22000   23.4899   23.6206
+                           3.Asymptomatic depression          0    0.00000   0.00000    0.0000    0.0000
+                           4.Symptomatic depression           6     116000    116000   38.9262   12.0175
+                           Total                             16     298000    206000  100.0000
+--------------------------------------------------------------------------------------------------------
+
+  Table of Race by dep_cat
+  Controlling for in_samp=1.Yes
+
+                                                                             Std Err             Std Err
+                                                                  Weighted    of Wgt                  of
+Race                       dep_cat                    Frequency  Frequency      Freq   Percent   Percent
+--------------------------------------------------------------------------------------------------------
+1. Hispanic                1.No depression                    0    0.00000   0.00000    0.0000    0.0000
+                           2.Unrecognized depression          0    0.00000   0.00000    0.0000    0.0000
+                           3.Asymptomatic depression          0    0.00000   0.00000    0.0000    0.0000
+                           4.Symptomatic depression           0    0.00000   0.00000    0.0000    0.0000
+                           Total                              0    0.00000   0.00000    0.0000    0.0000
+2.Black-Not Hispanic       1.No depression                    4      70000     70000    9.1265    9.1737
+                           2.Unrecognized depression          4      70000     70000    9.1265    9.1737
+                           3.Asymptomatic depression          4      70000     70000    9.1265    9.1737
+                           4.Symptomatic depression           4      70000     70000    9.1265    9.1737
+                           Total                             16     280000    280000   36.5059   36.6946
+3.Asian-Not Hispanic       1.No depression                    6      98000     98000   12.7771    8.7651
+                           2.Unrecognized depression          0    0.00000   0.00000    0.0000    0.0000
+                           3.Asymptomatic depression          2      50000     50000    6.5189    4.4720
+                           4.Symptomatic depression           6      94000     94000   12.2555    8.4074
+                           Total                             14     242000    242000   31.5515   21.6445
+4.Other Race/Not Hispanic  1.No depression                    4      70000     70000    9.1265    9.9679
+                           2.Unrecognized depression          4      70000     70000    9.1265    9.9679
+                           3.Asymptomatic depression          2      35000     35000    4.5632    4.9840
+                           4.Symptomatic depression           4      70000     70000    9.1265    9.9679
+                           Total                             14     245000    245000   31.9426   34.8877
+Total                      1.No depression                   14     238000     98000   31.0300    3.3053
+                           2.Unrecognized depression          8     140000   0.00000   18.2529    5.8190
+                           3.Asymptomatic depression          8     155000     61033   20.2086    3.6439
+                           4.Symptomatic depression          14     234000     94000   30.5085    2.9754
+                           Total                             44     767000    244518  100.0000
+--------------------------------------------------------------------------------------------------------
+
+  Table of Marital_stat by dep_cat
+  Controlling for in_samp=0.No
+
+                                                                   Std Err             Std Err
+                                                        Weighted    of Wgt                  of
+Marital_stat     dep_cat                    Frequency  Frequency      Freq   Percent   Percent
+----------------------------------------------------------------------------------------------
+1.Married        1.No depression                    0    0.00000   0.00000    0.0000    0.0000
+                 2.Unrecognized depression          0    0.00000   0.00000    0.0000    0.0000
+                 3.Asymptomatic depression          0    0.00000   0.00000    0.0000    0.0000
+                 4.Symptomatic depression           2      40000     40000   13.4228    4.1440
+                 Total                              2      40000     40000   13.4228    4.1440
+2.Non-married    1.No depression                    6     112000    112000   37.5839   11.6031
+                 2.Unrecognized depression          2      46000     46000   15.4362   26.1069
+                 3.Asymptomatic depression          0    0.00000   0.00000    0.0000    0.0000
+                 4.Symptomatic depression           2      32000     32000   10.7383    3.3152
+                 Total                             10     190000     98000   63.7584   11.1887
+3.Never married  1.No depression                    0    0.00000   0.00000    0.0000    0.0000
+                 2.Unrecognized depression          2      24000     24000    8.0537    2.4864
+                 3.Asymptomatic depression          0    0.00000   0.00000    0.0000    0.0000
+                 4.Symptomatic depression           2      44000     44000   14.7651    4.5584
+                 Total                              4      68000     68000   22.8188    7.0447
+Total            1.No depression                    6     112000    112000   37.5839   11.6031
+                 2.Unrecognized depression          4      70000     22000   23.4899   23.6206
+                 3.Asymptomatic depression          0    0.00000   0.00000    0.0000    0.0000
+                 4.Symptomatic depression           6     116000    116000   38.9262   12.0175
+                 Total                             16     298000    206000  100.0000
+----------------------------------------------------------------------------------------------
+
+  Table of Marital_stat by dep_cat
+  Controlling for in_samp=1.Yes
+
+                                                                   Std Err             Std Err
+                                                        Weighted    of Wgt                  of
+Marital_stat     dep_cat                    Frequency  Frequency      Freq   Percent   Percent
+----------------------------------------------------------------------------------------------
+1.Married        1.No depression                    0    0.00000   0.00000    0.0000    0.0000
+                 2.Unrecognized depression          0    0.00000   0.00000    0.0000    0.0000
+                 3.Asymptomatic depression          4      85000     61033   11.0821    5.9016
+                 4.Symptomatic depression           6     100000     76158   13.0378    8.5339
+                 Total                             10     185000     87321   24.1199    4.4657
+2.Non-married    1.No depression                   10     155000     80604   20.2086    7.5710
+                 2.Unrecognized depression          6     101000     39000   13.1682    6.1129
+                 3.Asymptomatic depression          2      41000     41000    5.3455    5.3731
+                 4.Symptomatic depression           8     134000     94847   17.4707   10.3199
+                 Total                             26     431000    133810   56.1930    7.7195
+3.Never married  1.No depression                    4      83000     59641   10.8214    5.9821
+                 2.Unrecognized depression          2      39000     39000    5.0847    5.5535
+                 3.Asymptomatic depression          2      29000     29000    3.7810    3.8005
+                 4.Symptomatic depression           0    0.00000   0.00000    0.0000    0.0000
+                 Total                              8     151000     51740   19.6871    4.5486
+Total            1.No depression                   14     238000     98000   31.0300    3.3053
+                 2.Unrecognized depression          8     140000   0.00000   18.2529    5.8190
+                 3.Asymptomatic depression          8     155000     61033   20.2086    3.6439
+                 4.Symptomatic depression          14     234000     94000   30.5085    2.9754
+                 Total                             44     767000    244518  100.0000
+----------------------------------------------------------------------------------------------
+
+  Table of Edu_cat by dep_cat
+  Controlling for in_samp=0.No
+
+                                                                     Std Err             Std Err
+                                                          Weighted    of Wgt                  of
+Edu_cat            dep_cat                    Frequency  Frequency      Freq   Percent   Percent
+------------------------------------------------------------------------------------------------
+1.< High school    1.No depression                    2      28000     28000    9.3960    2.9008
+                   2.Unrecognized depression          4      70000     22000   23.4899   23.6206
+                   3.Asymptomatic depression          0    0.00000   0.00000    0.0000    0.0000
+                   4.Symptomatic depression           0    0.00000   0.00000    0.0000    0.0000
+                   Total                              6      98000      6000   32.8859   20.7198
+2.High school      1.No depression                    4      84000     84000   28.1879    8.7023
+                   2.Unrecognized depression          0    0.00000   0.00000    0.0000    0.0000
+                   3.Asymptomatic depression          0    0.00000   0.00000    0.0000    0.0000
+                   4.Symptomatic depression           6     116000    116000   38.9262   12.0175
+                   Total                             10     200000    200000   67.1141   20.7198
+3.College or more  1.No depression                    0    0.00000   0.00000    0.0000    0.0000
+                   2.Unrecognized depression          0    0.00000   0.00000    0.0000    0.0000
+                   3.Asymptomatic depression          0    0.00000   0.00000    0.0000    0.0000
+                   4.Symptomatic depression           0    0.00000   0.00000    0.0000    0.0000
+                   Total                              0    0.00000   0.00000    0.0000    0.0000
+Total              1.No depression                    6     112000    112000   37.5839   11.6031
+                   2.Unrecognized depression          4      70000     22000   23.4899   23.6206
+                   3.Asymptomatic depression          0    0.00000   0.00000    0.0000    0.0000
+                   4.Symptomatic depression           6     116000    116000   38.9262   12.0175
+                   Total                             16     298000    206000  100.0000
+------------------------------------------------------------------------------------------------
+
+  Table of Edu_cat by dep_cat
+  Controlling for in_samp=1.Yes
+
+                                                                     Std Err             Std Err
+                                                          Weighted    of Wgt                  of
+Edu_cat            dep_cat                    Frequency  Frequency      Freq   Percent   Percent
+------------------------------------------------------------------------------------------------
+1.< High school    1.No depression                    2      42000     42000    5.4759    3.7565
+                   2.Unrecognized depression          4      70000     70000    9.1265    9.9679
+                   3.Asymptomatic depression          4      85000     61033   11.0821    5.9016
+                   4.Symptomatic depression           0    0.00000   0.00000    0.0000    0.0000
+                   Total                             10     197000    139603   25.6845   15.3626
+2.High school      1.No depression                    6      86000     31113   11.2125    3.4456
+                   2.Unrecognized depression          4      70000     70000    9.1265    9.1737
+                   3.Asymptomatic depression          2      29000     29000    3.7810    3.8005
+                   4.Symptomatic depression           6      98000     34059   12.7771    3.5105
+                   Total                             18     283000     73000   36.8970    7.6870
+3.College or more  1.No depression                    6     110000     40497   14.3416    2.2158
+                   2.Unrecognized depression          0    0.00000   0.00000    0.0000    0.0000
+                   3.Asymptomatic depression          2      41000     41000    5.3455    5.3731
+                   4.Symptomatic depression           8     136000     71470   17.7314    3.8653
+                   Total                             16     287000    132774   37.4185    9.4927
+Total              1.No depression                   14     238000     98000   31.0300    3.3053
+                   2.Unrecognized depression          8     140000   0.00000   18.2529    5.8190
+                   3.Asymptomatic depression          8     155000     61033   20.2086    3.6439
+                   4.Symptomatic depression          14     234000     94000   30.5085    2.9754
+                   Total                             44     767000    244518  100.0000
+------------------------------------------------------------------------------------------------
+
+  Table of Insurance by dep_cat
+  Controlling for in_samp=0.No
+
+                                                               Std Err             Std Err
+                                                    Weighted    of Wgt                  of
+Insurance    dep_cat                    Frequency  Frequency      Freq   Percent   Percent
+------------------------------------------------------------------------------------------
+1.Private    1.No depression                    0    0.00000   0.00000    0.0000    0.0000
+             2.Unrecognized depression          0    0.00000   0.00000    0.0000    0.0000
+             3.Asymptomatic depression          0    0.00000   0.00000    0.0000    0.0000
+             4.Symptomatic depression           4      76000     76000   25.5034    7.8735
+             Total                              4      76000     76000   25.5034    7.8735
+2.Public     1.No depression                    4      84000     84000   28.1879    8.7023
+             2.Unrecognized depression          2      24000     24000    8.0537    2.4864
+             3.Asymptomatic depression          0    0.00000   0.00000    0.0000    0.0000
+             4.Symptomatic depression           0    0.00000   0.00000    0.0000    0.0000
+             Total                              6     108000    108000   36.2416   11.1887
+3.Uninsured  1.No depression                    2      28000     28000    9.3960    2.9008
+             2.Unrecognized depression          2      46000     46000   15.4362   26.1069
+             3.Asymptomatic depression          0    0.00000   0.00000    0.0000    0.0000
+             4.Symptomatic depression           2      40000     40000   13.4228    4.1440
+             Total                              6     114000     22000   38.2550   19.0622
+Total        1.No depression                    6     112000    112000   37.5839   11.6031
+             2.Unrecognized depression          4      70000     22000   23.4899   23.6206
+             3.Asymptomatic depression          0    0.00000   0.00000    0.0000    0.0000
+             4.Symptomatic depression           6     116000    116000   38.9262   12.0175
+             Total                             16     298000    206000  100.0000
+------------------------------------------------------------------------------------------
+
+  Table of Insurance by dep_cat
+  Controlling for in_samp=1.Yes
+
+                                                               Std Err             Std Err
+                                                    Weighted    of Wgt                  of
+Insurance    dep_cat                    Frequency  Frequency      Freq   Percent   Percent
+------------------------------------------------------------------------------------------
+1.Private    1.No depression                    0    0.00000   0.00000    0.0000    0.0000
+             2.Unrecognized depression          0    0.00000   0.00000    0.0000    0.0000
+             3.Asymptomatic depression          8     155000     61033   20.2086    3.6439
+             4.Symptomatic depression           8     134000     94847   17.4707   10.3199
+             Total                             16     289000    119252   37.6793    6.9513
+2.Public     1.No depression                    6      90000     42426   11.7340    2.2095
+             2.Unrecognized depression          4      72000      6000    9.3872    3.1997
+             3.Asymptomatic depression          0    0.00000   0.00000    0.0000    0.0000
+             4.Symptomatic depression           4      75000     54083    9.7784    5.4834
+             Total                             14     237000     79202   30.8996    2.9150
+3.Uninsured  1.No depression                    8     148000     56321   19.2960    1.2170
+             2.Unrecognized depression          4      68000      6000    8.8657    2.8226
+             3.Asymptomatic depression          0    0.00000   0.00000    0.0000    0.0000
+             4.Symptomatic depression           2      25000     25000    3.2595    3.2763
+             Total                             14     241000     67119   31.4211    4.2801
+Total        1.No depression                   14     238000     98000   31.0300    3.3053
+             2.Unrecognized depression          8     140000   0.00000   18.2529    5.8190
+             3.Asymptomatic depression          8     155000     61033   20.2086    3.6439
+             4.Symptomatic depression          14     234000     94000   30.5085    2.9754
+             Total                             44     767000    244518  100.0000
+------------------------------------------------------------------------------------------
+
+  Table of MSA by dep_cat
+  Controlling for in_samp=0.No
+
+                                                            Std Err             Std Err
+                                                 Weighted    of Wgt                  of
+MSA       dep_cat                    Frequency  Frequency      Freq   Percent   Percent
+---------------------------------------------------------------------------------------
+0.No_MSA  1.No depression                    6     112000    112000   37.5839   11.6031
+          2.Unrecognized depression          4      70000     22000   23.4899   23.6206
+          3.Asymptomatic depression          0    0.00000   0.00000    0.0000    0.0000
+          4.Symptomatic depression           6     116000    116000   38.9262   12.0175
+          Total                             16     298000    206000  100.0000    0.0000
+1.MSA     1.No depression                    0    0.00000   0.00000    0.0000    0.0000
+          2.Unrecognized depression          0    0.00000   0.00000    0.0000    0.0000
+          3.Asymptomatic depression          0    0.00000   0.00000    0.0000    0.0000
+          4.Symptomatic depression           0    0.00000   0.00000    0.0000    0.0000
+          Total                              0    0.00000   0.00000    0.0000    0.0000
+Total     1.No depression                    6     112000    112000   37.5839   11.6031
+          2.Unrecognized depression          4      70000     22000   23.4899   23.6206
+          3.Asymptomatic depression          0    0.00000   0.00000    0.0000    0.0000
+          4.Symptomatic depression           6     116000    116000   38.9262   12.0175
+          Total                             16     298000    206000  100.0000
+---------------------------------------------------------------------------------------
+
+  Table of MSA by dep_cat
+  Controlling for in_samp=1.Yes
+
+                                                            Std Err             Std Err
+                                                 Weighted    of Wgt                  of
+MSA       dep_cat                    Frequency  Frequency      Freq   Percent   Percent
+---------------------------------------------------------------------------------------
+0.No_MSA  1.No depression                    6      98000     98000   12.7771    8.7651
+          2.Unrecognized depression          0    0.00000   0.00000    0.0000    0.0000
+          3.Asymptomatic depression          2      50000     50000    6.5189    4.4720
+          4.Symptomatic depression           6      94000     94000   12.2555    8.4074
+          Total                             14     242000    242000   31.5515   21.6445
+1.MSA     1.No depression                    8     140000   0.00000   18.2529    5.8190
+          2.Unrecognized depression          8     140000   0.00000   18.2529    5.8190
+          3.Asymptomatic depression          6     105000     35000   13.6897    5.8454
+          4.Symptomatic depression           8     140000   0.00000   18.2529    5.8190
+          Total                             30     525000     35000   68.4485   21.6445
+Total     1.No depression                   14     238000     98000   31.0300    3.3053
+          2.Unrecognized depression          8     140000   0.00000   18.2529    5.8190
+          3.Asymptomatic depression          8     155000     61033   20.2086    3.6439
+          4.Symptomatic depression          14     234000     94000   30.5085    2.9754
+          Total                             44     767000    244518  100.0000
+---------------------------------------------------------------------------------------
+
+  Table of Region by dep_cat
+  Controlling for in_samp=0.No
+
+                                                               Std Err             Std Err
+                                                    Weighted    of Wgt                  of
+Region       dep_cat                    Frequency  Frequency      Freq   Percent   Percent
+------------------------------------------------------------------------------------------
+1.Northeast  1.No depression                    6     112000    112000   37.5839   11.6031
+             2.Unrecognized depression          2      24000     24000    8.0537    2.4864
+             3.Asymptomatic depression          0    0.00000   0.00000    0.0000    0.0000
+             4.Symptomatic depression           6     116000    116000   38.9262   12.0175
+             Total                             14     252000    252000   84.5638   26.1069
+2.Midwest    1.No depression                    0    0.00000   0.00000    0.0000    0.0000
+             2.Unrecognized depression          0    0.00000   0.00000    0.0000    0.0000
+             3.Asymptomatic depression          0    0.00000   0.00000    0.0000    0.0000
+             4.Symptomatic depression           0    0.00000   0.00000    0.0000    0.0000
+             Total                              0    0.00000   0.00000    0.0000    0.0000
+3.South      1.No depression                    0    0.00000   0.00000    0.0000    0.0000
+             2.Unrecognized depression          2      46000     46000   15.4362   26.1069
+             3.Asymptomatic depression          0    0.00000   0.00000    0.0000    0.0000
+             4.Symptomatic depression           0    0.00000   0.00000    0.0000    0.0000
+             Total                              2      46000     46000   15.4362   26.1069
+4.West       1.No depression                    0    0.00000   0.00000    0.0000    0.0000
+             2.Unrecognized depression          0    0.00000   0.00000    0.0000    0.0000
+             3.Asymptomatic depression          0    0.00000   0.00000    0.0000    0.0000
+             4.Symptomatic depression           0    0.00000   0.00000    0.0000    0.0000
+             Total                              0    0.00000   0.00000    0.0000    0.0000
+Total        1.No depression                    6     112000    112000   37.5839   11.6031
+             2.Unrecognized depression          4      70000     22000   23.4899   23.6206
+             3.Asymptomatic depression          0    0.00000   0.00000    0.0000    0.0000
+             4.Symptomatic depression           6     116000    116000   38.9262   12.0175
+             Total                             16     298000    206000  100.0000
+------------------------------------------------------------------------------------------
+
+  Table of Region by dep_cat
+  Controlling for in_samp=1.Yes
+
+                                                               Std Err             Std Err
+                                                    Weighted    of Wgt                  of
+Region       dep_cat                    Frequency  Frequency      Freq   Percent   Percent
+------------------------------------------------------------------------------------------
+1.Northeast  1.No depression                    0    0.00000   0.00000    0.0000    0.0000
+             2.Unrecognized depression          0    0.00000   0.00000    0.0000    0.0000
+             3.Asymptomatic depression          0    0.00000   0.00000    0.0000    0.0000
+             4.Symptomatic depression           0    0.00000   0.00000    0.0000    0.0000
+             Total                              0    0.00000   0.00000    0.0000    0.0000
+2.Midwest    1.No depression                    4      70000     70000    9.1265    9.1737
+             2.Unrecognized depression          4      70000     70000    9.1265    9.1737
+             3.Asymptomatic depression          4      70000     70000    9.1265    9.1737
+             4.Symptomatic depression           4      70000     70000    9.1265    9.1737
+             Total                             16     280000    280000   36.5059   36.6946
+3.South      1.No depression                    6      98000     98000   12.7771    8.7651
+             2.Unrecognized depression          0    0.00000   0.00000    0.0000    0.0000
+             3.Asymptomatic depression          2      50000     50000    6.5189    4.4720
+             4.Symptomatic depression           6      94000     94000   12.2555    8.4074
+             Total                             14     242000    242000   31.5515   21.6445
+4.West       1.No depression                    4      70000     70000    9.1265    9.9679
+             2.Unrecognized depression          4      70000     70000    9.1265    9.9679
+             3.Asymptomatic depression          2      35000     35000    4.5632    4.9840
+             4.Symptomatic depression           4      70000     70000    9.1265    9.9679
+             Total                             14     245000    245000   31.9426   34.8877
+Total        1.No depression                   14     238000     98000   31.0300    3.3053
+             2.Unrecognized depression          8     140000   0.00000   18.2529    5.8190
+             3.Asymptomatic depression          8     155000     61033   20.2086    3.6439
+             4.Symptomatic depression          14     234000     94000   30.5085    2.9754
+             Total                             44     767000    244518  100.0000
+------------------------------------------------------------------------------------------
+
+  Table of Econ_stat by dep_cat
+  Controlling for in_samp=0.No
+
+                                                                    Std Err             Std Err
+                                                         Weighted    of Wgt                  of
+Econ_stat         dep_cat                    Frequency  Frequency      Freq   Percent   Percent
+-----------------------------------------------------------------------------------------------
+1.Poor/Near Poor  1.No depression                    2      36000     36000   12.0805    3.7296
+                  2.Unrecognized depression          2      46000     46000   15.4362   26.1069
+                  3.Asymptomatic depression          0    0.00000   0.00000    0.0000    0.0000
+                  4.Symptomatic depression           2      40000     40000   13.4228    4.1440
+                  Total                              6     122000     30000   40.9396   18.2334
+2.Low-income      1.No depression                    0    0.00000   0.00000    0.0000    0.0000
+                  2.Unrecognized depression          0    0.00000   0.00000    0.0000    0.0000
+                  3.Asymptomatic depression          0    0.00000   0.00000    0.0000    0.0000
+                  4.Symptomatic depression           2      32000     32000   10.7383    3.3152
+                  Total                              2      32000     32000   10.7383    3.3152
+3.Middle-income   1.No depression                    4      76000     76000   25.5034    7.8735
+                  2.Unrecognized depression          0    0.00000   0.00000    0.0000    0.0000
+                  3.Asymptomatic depression          0    0.00000   0.00000    0.0000    0.0000
+                  4.Symptomatic depression           0    0.00000   0.00000    0.0000    0.0000
+                  Total                              4      76000     76000   25.5034    7.8735
+4.High-income     1.No depression                    0    0.00000   0.00000    0.0000    0.0000
+                  2.Unrecognized depression          2      24000     24000    8.0537    2.4864
+                  3.Asymptomatic depression          0    0.00000   0.00000    0.0000    0.0000
+                  4.Symptomatic depression           2      44000     44000   14.7651    4.5584
+                  Total                              4      68000     68000   22.8188    7.0447
+Total             1.No depression                    6     112000    112000   37.5839   11.6031
+                  2.Unrecognized depression          4      70000     22000   23.4899   23.6206
+                  3.Asymptomatic depression          0    0.00000   0.00000    0.0000    0.0000
+                  4.Symptomatic depression           6     116000    116000   38.9262   12.0175
+                  Total                             16     298000    206000  100.0000
+-----------------------------------------------------------------------------------------------
+
+  Table of Econ_stat by dep_cat
+  Controlling for in_samp=1.Yes
+
+                                                                    Std Err             Std Err
+                                                         Weighted    of Wgt                  of
+Econ_stat         dep_cat                    Frequency  Frequency      Freq   Percent   Percent
+-----------------------------------------------------------------------------------------------
+1.Poor/Near Poor  1.No depression                    2      21000     21000    2.7379    2.7521
+                  2.Unrecognized depression          2      31000     31000    4.0417    4.4144
+                  3.Asymptomatic depression          6     126000     50359   16.4276    1.3361
+                  4.Symptomatic depression           8     126000     89644   16.4276    8.6404
+                  Total                             18     304000    124868   39.6349    6.9223
+2.Low-income      1.No depression                    6      91000     69462   11.8644    6.1371
+                  2.Unrecognized depression          2      37000     37000    4.8240    4.8489
+                  3.Asymptomatic depression          0    0.00000   0.00000    0.0000    0.0000
+                  4.Symptomatic depression           2      47000     47000    6.1278    6.6927
+                  Total                             10     175000     73926   22.8162    5.9759
+3.Middle-income   1.No depression                    2      43000     43000    5.6063    6.1231
+                  2.Unrecognized depression          2      33000     33000    4.3025    4.3247
+                  3.Asymptomatic depression          0    0.00000   0.00000    0.0000    0.0000
+                  4.Symptomatic depression           4      61000     44418    7.9531    4.1568
+                  Total                              8     137000     50329   17.8618    5.1627
+4.High-income     1.No depression                    4      83000     59641   10.8214    5.9821
+                  2.Unrecognized depression          2      39000     39000    5.0847    5.5535
+                  3.Asymptomatic depression          2      29000     29000    3.7810    3.8005
+                  4.Symptomatic depression           0    0.00000   0.00000    0.0000    0.0000
+                  Total                              8     151000     51740   19.6871    4.5486
+Total             1.No depression                   14     238000     98000   31.0300    3.3053
+                  2.Unrecognized depression          8     140000   0.00000   18.2529    5.8190
+                  3.Asymptomatic depression          8     155000     61033   20.2086    3.6439
+                  4.Symptomatic depression          14     234000     94000   30.5085    2.9754
+                  Total                             44     767000    244518  100.0000
+-----------------------------------------------------------------------------------------------
+
+  Table of Hypertension by dep_cat
+  Controlling for in_samp=0.No
+
+                                                                Std Err             Std Err
+                                                     Weighted    of Wgt                  of
+Hypertension  dep_cat                    Frequency  Frequency      Freq   Percent   Percent
+-------------------------------------------------------------------------------------------
+0.NO          1.No depression                    0    0.00000   0.00000    0.0000    0.0000
+              2.Unrecognized depression          0    0.00000   0.00000    0.0000    0.0000
+              3.Asymptomatic depression          0    0.00000   0.00000    0.0000    0.0000
+              4.Symptomatic depression           0    0.00000   0.00000    0.0000    0.0000
+              Total                              0    0.00000   0.00000    0.0000    0.0000
+1.Yes         1.No depression                    6     112000    112000   37.5839   11.6031
+              2.Unrecognized depression          4      70000     22000   23.4899   23.6206
+              3.Asymptomatic depression          0    0.00000   0.00000    0.0000    0.0000
+              4.Symptomatic depression           6     116000    116000   38.9262   12.0175
+              Total                             16     298000    206000  100.0000    0.0000
+Total         1.No depression                    6     112000    112000   37.5839   11.6031
+              2.Unrecognized depression          4      70000     22000   23.4899   23.6206
+              3.Asymptomatic depression          0    0.00000   0.00000    0.0000    0.0000
+              4.Symptomatic depression           6     116000    116000   38.9262   12.0175
+              Total                             16     298000    206000  100.0000
+-------------------------------------------------------------------------------------------
+
+  Table of Hypertension by dep_cat
+  Controlling for in_samp=1.Yes
+
+                                                                Std Err             Std Err
+                                                     Weighted    of Wgt                  of
+Hypertension  dep_cat                    Frequency  Frequency      Freq   Percent   Percent
+-------------------------------------------------------------------------------------------
+0.NO          1.No depression                    8     140000   0.00000   18.2529    5.8190
+              2.Unrecognized depression          8     140000   0.00000   18.2529    5.8190
+              3.Asymptomatic depression          6     105000     35000   13.6897    5.8454
+              4.Symptomatic depression           8     140000   0.00000   18.2529    5.8190
+              Total                             30     525000     35000   68.4485   21.6445
+1.Yes         1.No depression                    6      98000     98000   12.7771    8.7651
+              2.Unrecognized depression          0    0.00000   0.00000    0.0000    0.0000
+              3.Asymptomatic depression          2      50000     50000    6.5189    4.4720
+              4.Symptomatic depression           6      94000     94000   12.2555    8.4074
+              Total                             14     242000    242000   31.5515   21.6445
+Total         1.No depression                   14     238000     98000   31.0300    3.3053
+              2.Unrecognized depression          8     140000   0.00000   18.2529    5.8190
+              3.Asymptomatic depression          8     155000     61033   20.2086    3.6439
+              4.Symptomatic depression          14     234000     94000   30.5085    2.9754
+              Total                             44     767000    244518  100.0000
+-------------------------------------------------------------------------------------------
+
+  Table of CVD by dep_cat
+  Controlling for in_samp=0.No
+
+                                                         Std Err             Std Err
+                                              Weighted    of Wgt                  of
+CVD    dep_cat                    Frequency  Frequency      Freq   Percent   Percent
+------------------------------------------------------------------------------------
+1.Yes  1.No depression                    6     112000    112000   37.5839   11.6031
+       2.Unrecognized depression          4      70000     22000   23.4899   23.6206
+       3.Asymptomatic depression          0    0.00000   0.00000    0.0000    0.0000
+       4.Symptomatic depression           6     116000    116000   38.9262   12.0175
+       Total                             16     298000    206000  100.0000    0.0000
+Total  1.No depression                    6     112000    112000   37.5839   11.6031
+       2.Unrecognized depression          4      70000     22000   23.4899   23.6206
+       3.Asymptomatic depression          0    0.00000   0.00000    0.0000    0.0000
+       4.Symptomatic depression           6     116000    116000   38.9262   12.0175
+       Total                             16     298000    206000  100.0000
+------------------------------------------------------------------------------------
+
+  Table of CVD by dep_cat
+  Controlling for in_samp=1.Yes
+
+                                                         Std Err             Std Err
+                                              Weighted    of Wgt                  of
+CVD    dep_cat                    Frequency  Frequency      Freq   Percent   Percent
+------------------------------------------------------------------------------------
+1.Yes  1.No depression                   14     238000     98000   31.0300    3.3053
+       2.Unrecognized depression          8     140000   0.00000   18.2529    5.8190
+       3.Asymptomatic depression          8     155000     61033   20.2086    3.6439
+       4.Symptomatic depression          14     234000     94000   30.5085    2.9754
+       Total                             44     767000    244518  100.0000    0.0000
+Total  1.No depression                   14     238000     98000   31.0300    3.3053
+       2.Unrecognized depression          8     140000   0.00000   18.2529    5.8190
+       3.Asymptomatic depression          8     155000     61033   20.2086    3.6439
+       4.Symptomatic depression          14     234000     94000   30.5085    2.9754
+       Total                             44     767000    244518  100.0000
+------------------------------------------------------------------------------------
+
+  Table of Stroke by dep_cat
+  Controlling for in_samp=0.No
+
+                                                          Std Err             Std Err
+                                               Weighted    of Wgt                  of
+Stroke  dep_cat                    Frequency  Frequency      Freq   Percent   Percent
+-------------------------------------------------------------------------------------
+0.NO    1.No depression                    4      64000     64000   21.4765    6.6303
+        2.Unrecognized depression          0    0.00000   0.00000    0.0000    0.0000
+        3.Asymptomatic depression          0    0.00000   0.00000    0.0000    0.0000
+        4.Symptomatic depression           2      44000     44000   14.7651    4.5584
+        Total                              6     108000    108000   36.2416   11.1887
+1.Yes   1.No depression                    2      48000     48000   16.1074    4.9727
+        2.Unrecognized depression          4      70000     22000   23.4899   23.6206
+        3.Asymptomatic depression          0    0.00000   0.00000    0.0000    0.0000
+        4.Symptomatic depression           4      72000     72000   24.1611    7.4591
+        Total                             10     190000     98000   63.7584   11.1887
+Total   1.No depression                    6     112000    112000   37.5839   11.6031
+        2.Unrecognized depression          4      70000     22000   23.4899   23.6206
+        3.Asymptomatic depression          0    0.00000   0.00000    0.0000    0.0000
+        4.Symptomatic depression           6     116000    116000   38.9262   12.0175
+        Total                             16     298000    206000  100.0000
+-------------------------------------------------------------------------------------
+
+  Table of Stroke by dep_cat
+  Controlling for in_samp=1.Yes
+
+                                                          Std Err             Std Err
+                                               Weighted    of Wgt                  of
+Stroke  dep_cat                    Frequency  Frequency      Freq   Percent   Percent
+-------------------------------------------------------------------------------------
+0.NO    1.No depression                    0    0.00000   0.00000    0.0000    0.0000
+        2.Unrecognized depression          0    0.00000   0.00000    0.0000    0.0000
+        3.Asymptomatic depression          0    0.00000   0.00000    0.0000    0.0000
+        4.Symptomatic depression           0    0.00000   0.00000    0.0000    0.0000
+        Total                              0    0.00000   0.00000    0.0000    0.0000
+1.Yes   1.No depression                   14     238000     98000   31.0300    3.3053
+        2.Unrecognized depression          8     140000   0.00000   18.2529    5.8190
+        3.Asymptomatic depression          8     155000     61033   20.2086    3.6439
+        4.Symptomatic depression          14     234000     94000   30.5085    2.9754
+        Total                             44     767000    244518  100.0000    0.0000
+Total   1.No depression                   14     238000     98000   31.0300    3.3053
+        2.Unrecognized depression          8     140000   0.00000   18.2529    5.8190
+        3.Asymptomatic depression          8     155000     61033   20.2086    3.6439
+        4.Symptomatic depression          14     234000     94000   30.5085    2.9754
+        Total                             44     767000    244518  100.0000
+-------------------------------------------------------------------------------------
+
+  Table of Emphysema by dep_cat
+  Controlling for in_samp=0.No
+
+                                                             Std Err             Std Err
+                                                  Weighted    of Wgt                  of
+Emphysema  dep_cat                    Frequency  Frequency      Freq   Percent   Percent
+----------------------------------------------------------------------------------------
+0.NO       1.No depression                    0    0.00000   0.00000    0.0000    0.0000
+           2.Unrecognized depression          0    0.00000   0.00000    0.0000    0.0000
+           3.Asymptomatic depression          0    0.00000   0.00000    0.0000    0.0000
+           4.Symptomatic depression           2      40000     40000   13.4228    4.1440
+           Total                              2      40000     40000   13.4228    4.1440
+1.Yes      1.No depression                    6     112000    112000   37.5839   11.6031
+           2.Unrecognized depression          4      70000     22000   23.4899   23.6206
+           3.Asymptomatic depression          0    0.00000   0.00000    0.0000    0.0000
+           4.Symptomatic depression           4      76000     76000   25.5034    7.8735
+           Total                             14     258000    166000   86.5772    4.1440
+Total      1.No depression                    6     112000    112000   37.5839   11.6031
+           2.Unrecognized depression          4      70000     22000   23.4899   23.6206
+           3.Asymptomatic depression          0    0.00000   0.00000    0.0000    0.0000
+           4.Symptomatic depression           6     116000    116000   38.9262   12.0175
+           Total                             16     298000    206000  100.0000
+----------------------------------------------------------------------------------------
+
+  Table of Emphysema by dep_cat
+  Controlling for in_samp=1.Yes
+
+                                                             Std Err             Std Err
+                                                  Weighted    of Wgt                  of
+Emphysema  dep_cat                    Frequency  Frequency      Freq   Percent   Percent
+----------------------------------------------------------------------------------------
+0.NO       1.No depression                    0    0.00000   0.00000    0.0000    0.0000
+           2.Unrecognized depression          0    0.00000   0.00000    0.0000    0.0000
+           3.Asymptomatic depression          2      50000     50000    6.5189    4.4720
+           4.Symptomatic depression           2      30000     30000    3.9113    2.6832
+           Total                              4      80000     80000   10.4302    7.1552
+1.Yes      1.No depression                   14     238000     98000   31.0300    3.3053
+           2.Unrecognized depression          8     140000   0.00000   18.2529    5.8190
+           3.Asymptomatic depression          6     105000     35000   13.6897    5.8454
+           4.Symptomatic depression          12     204000     64000   26.5971    1.2146
+           Total                             40     687000    165738   89.5698    7.1552
+Total      1.No depression                   14     238000     98000   31.0300    3.3053
+           2.Unrecognized depression          8     140000   0.00000   18.2529    5.8190
+           3.Asymptomatic depression          8     155000     61033   20.2086    3.6439
+           4.Symptomatic depression          14     234000     94000   30.5085    2.9754
+           Total                             44     767000    244518  100.0000
+----------------------------------------------------------------------------------------
+
+  Table of Joint_pain by dep_cat
+  Controlling for in_samp=0.No
+
+                                                              Std Err             Std Err
+                                                   Weighted    of Wgt                  of
+Joint_pain  dep_cat                    Frequency  Frequency      Freq   Percent   Percent
+-----------------------------------------------------------------------------------------
+0.NO        1.No depression                    0    0.00000   0.00000    0.0000    0.0000
+            2.Unrecognized depression          0    0.00000   0.00000    0.0000    0.0000
+            3.Asymptomatic depression          0    0.00000   0.00000    0.0000    0.0000
+            4.Symptomatic depression           0    0.00000   0.00000    0.0000    0.0000
+            Total                              0    0.00000   0.00000    0.0000    0.0000
+1.Yes       1.No depression                    6     112000    112000   37.5839   11.6031
+            2.Unrecognized depression          4      70000     22000   23.4899   23.6206
+            3.Asymptomatic depression          0    0.00000   0.00000    0.0000    0.0000
+            4.Symptomatic depression           6     116000    116000   38.9262   12.0175
+            Total                             16     298000    206000  100.0000    0.0000
+Total       1.No depression                    6     112000    112000   37.5839   11.6031
+            2.Unrecognized depression          4      70000     22000   23.4899   23.6206
+            3.Asymptomatic depression          0    0.00000   0.00000    0.0000    0.0000
+            4.Symptomatic depression           6     116000    116000   38.9262   12.0175
+            Total                             16     298000    206000  100.0000
+-----------------------------------------------------------------------------------------
+
+  Table of Joint_pain by dep_cat
+  Controlling for in_samp=1.Yes
+
+                                                              Std Err             Std Err
+                                                   Weighted    of Wgt                  of
+Joint_pain  dep_cat                    Frequency  Frequency      Freq   Percent   Percent
+-----------------------------------------------------------------------------------------
+0.NO        1.No depression                    8     140000   0.00000   18.2529    5.8190
+            2.Unrecognized depression          8     140000   0.00000   18.2529    5.8190
+            3.Asymptomatic depression          6     105000     35000   13.6897    5.8454
+            4.Symptomatic depression           8     140000   0.00000   18.2529    5.8190
+            Total                             30     525000     35000   68.4485   21.6445
+1.Yes       1.No depression                    6      98000     98000   12.7771    8.7651
+            2.Unrecognized depression          0    0.00000   0.00000    0.0000    0.0000
+            3.Asymptomatic depression          2      50000     50000    6.5189    4.4720
+            4.Symptomatic depression           6      94000     94000   12.2555    8.4074
+            Total                             14     242000    242000   31.5515   21.6445
+Total       1.No depression                   14     238000     98000   31.0300    3.3053
+            2.Unrecognized depression          8     140000   0.00000   18.2529    5.8190
+            3.Asymptomatic depression          8     155000     61033   20.2086    3.6439
+            4.Symptomatic depression          14     234000     94000   30.5085    2.9754
+            Total                             44     767000    244518  100.0000
+-----------------------------------------------------------------------------------------
+
+  Table of Arthritis by dep_cat
+  Controlling for in_samp=0.No
+
+                                                             Std Err             Std Err
+                                                  Weighted    of Wgt                  of
+Arthritis  dep_cat                    Frequency  Frequency      Freq   Percent   Percent
+----------------------------------------------------------------------------------------
+0.NO       1.No depression                    0    0.00000   0.00000    0.0000    0.0000
+           2.Unrecognized depression          0    0.00000   0.00000    0.0000    0.0000
+           3.Asymptomatic depression          0    0.00000   0.00000    0.0000    0.0000
+           4.Symptomatic depression           4      76000     76000   25.5034    7.8735
+           Total                              4      76000     76000   25.5034    7.8735
+1.Yes      1.No depression                    6     112000    112000   37.5839   11.6031
+           2.Unrecognized depression          4      70000     22000   23.4899   23.6206
+           3.Asymptomatic depression          0    0.00000   0.00000    0.0000    0.0000
+           4.Symptomatic depression           2      40000     40000   13.4228    4.1440
+           Total                             12     222000    130000   74.4966    7.8735
+Total      1.No depression                    6     112000    112000   37.5839   11.6031
+           2.Unrecognized depression          4      70000     22000   23.4899   23.6206
+           3.Asymptomatic depression          0    0.00000   0.00000    0.0000    0.0000
+           4.Symptomatic depression           6     116000    116000   38.9262   12.0175
+           Total                             16     298000    206000  100.0000
+----------------------------------------------------------------------------------------
+
+  Table of Arthritis by dep_cat
+  Controlling for in_samp=1.Yes
+
+                                                             Std Err             Std Err
+                                                  Weighted    of Wgt                  of
+Arthritis  dep_cat                    Frequency  Frequency      Freq   Percent   Percent
+----------------------------------------------------------------------------------------
+0.NO       1.No depression                    0    0.00000   0.00000    0.0000    0.0000
+           2.Unrecognized depression          0    0.00000   0.00000    0.0000    0.0000
+           3.Asymptomatic depression          8     155000     61033   20.2086    3.6439
+           4.Symptomatic depression           8     134000     94847   17.4707   10.3199
+           Total                             16     289000    119252   37.6793    6.9513
+1.Yes      1.No depression                   14     238000     98000   31.0300    3.3053
+           2.Unrecognized depression          8     140000   0.00000   18.2529    5.8190
+           3.Asymptomatic depression          0    0.00000   0.00000    0.0000    0.0000
+           4.Symptomatic depression           6     100000     76158   13.0378    8.5339
+           Total                             28     478000    145890   62.3207    6.9513
+Total      1.No depression                   14     238000     98000   31.0300    3.3053
+           2.Unrecognized depression          8     140000   0.00000   18.2529    5.8190
+           3.Asymptomatic depression          8     155000     61033   20.2086    3.6439
+           4.Symptomatic depression          14     234000     94000   30.5085    2.9754
+           Total                             44     767000    244518  100.0000
+----------------------------------------------------------------------------------------
+
+  Table of Asthma by dep_cat
+  Controlling for in_samp=0.No
+
+                                                          Std Err             Std Err
+                                               Weighted    of Wgt                  of
+Asthma  dep_cat                    Frequency  Frequency      Freq   Percent   Percent
+-------------------------------------------------------------------------------------
+0.NO    1.No depression                    0    0.00000   0.00000    0.0000    0.0000
+        2.Unrecognized depression          0    0.00000   0.00000    0.0000    0.0000
+        3.Asymptomatic depression          0    0.00000   0.00000    0.0000    0.0000
+        4.Symptomatic depression           2      40000     40000   13.4228    4.1440
+        Total                              2      40000     40000   13.4228    4.1440
+1.Yes   1.No depression                    6     112000    112000   37.5839   11.6031
+        2.Unrecognized depression          4      70000     22000   23.4899   23.6206
+        3.Asymptomatic depression          0    0.00000   0.00000    0.0000    0.0000
+        4.Symptomatic depression           4      76000     76000   25.5034    7.8735
+        Total                             14     258000    166000   86.5772    4.1440
+Total   1.No depression                    6     112000    112000   37.5839   11.6031
+        2.Unrecognized depression          4      70000     22000   23.4899   23.6206
+        3.Asymptomatic depression          0    0.00000   0.00000    0.0000    0.0000
+        4.Symptomatic depression           6     116000    116000   38.9262   12.0175
+        Total                             16     298000    206000  100.0000
+-------------------------------------------------------------------------------------
+
+  Table of Asthma by dep_cat
+  Controlling for in_samp=1.Yes
+
+                                                          Std Err             Std Err
+                                               Weighted    of Wgt                  of
+Asthma  dep_cat                    Frequency  Frequency      Freq   Percent   Percent
+-------------------------------------------------------------------------------------
+0.NO    1.No depression                    0    0.00000   0.00000    0.0000    0.0000
+        2.Unrecognized depression          0    0.00000   0.00000    0.0000    0.0000
+        3.Asymptomatic depression          4      85000     61033   11.0821    5.9016
+        4.Symptomatic depression           6     100000     76158   13.0378    8.5339
+        Total                             10     185000     87321   24.1199    4.4657
+1.Yes   1.No depression                   14     238000     98000   31.0300    3.3053
+        2.Unrecognized depression          8     140000   0.00000   18.2529    5.8190
+        3.Asymptomatic depression          4      70000     70000    9.1265    9.1737
+        4.Symptomatic depression           8     134000     94847   17.4707   10.3199
+        Total                             34     582000    162000   75.8801    4.4657
+Total   1.No depression                   14     238000     98000   31.0300    3.3053
+        2.Unrecognized depression          8     140000   0.00000   18.2529    5.8190
+        3.Asymptomatic depression          8     155000     61033   20.2086    3.6439
+        4.Symptomatic depression          14     234000     94000   30.5085    2.9754
+        Total                             44     767000    244518  100.0000
+-------------------------------------------------------------------------------------
+
+  Table of Year_cat by dep_cat
+  Controlling for in_samp=0.No
+
+                                                               Std Err             Std Err
+                                                    Weighted    of Wgt                  of
+Year_cat     dep_cat                    Frequency  Frequency      Freq   Percent   Percent
+------------------------------------------------------------------------------------------
+1.2004/2005  1.No depression                    6     112000    112000   37.5839   11.6031
+             2.Unrecognized depression          4      70000     22000   23.4899   23.6206
+             3.Asymptomatic depression          0    0.00000   0.00000    0.0000    0.0000
+             4.Symptomatic depression           6     116000    116000   38.9262   12.0175
+             Total                             16     298000    206000  100.0000    0.0000
+Total        1.No depression                    6     112000    112000   37.5839   11.6031
+             2.Unrecognized depression          4      70000     22000   23.4899   23.6206
+             3.Asymptomatic depression          0    0.00000   0.00000    0.0000    0.0000
+             4.Symptomatic depression           6     116000    116000   38.9262   12.0175
+             Total                             16     298000    206000  100.0000
+------------------------------------------------------------------------------------------
+
+  Table of Year_cat by dep_cat
+  Controlling for in_samp=1.Yes
+
+                                                               Std Err             Std Err
+                                                    Weighted    of Wgt                  of
+Year_cat     dep_cat                    Frequency  Frequency      Freq   Percent   Percent
+------------------------------------------------------------------------------------------
+1.2004/2005  1.No depression                   14     238000     98000   31.0300    3.3053
+             2.Unrecognized depression          8     140000   0.00000   18.2529    5.8190
+             3.Asymptomatic depression          8     155000     61033   20.2086    3.6439
+             4.Symptomatic depression          14     234000     94000   30.5085    2.9754
+             Total                             44     767000    244518  100.0000    0.0000
+Total        1.No depression                   14     238000     98000   31.0300    3.3053
+             2.Unrecognized depression          8     140000   0.00000   18.2529    5.8190
+             3.Asymptomatic depression          8     155000     61033   20.2086    3.6439
+             4.Symptomatic depression          14     234000     94000   30.5085    2.9754
+             Total                             44     767000    244518  100.0000
+------------------------------------------------------------------------------------------
+
+
+
+                                                                  The Jenner System                           11:30 Wednesday, December 16, 2026     4
+
+
+                                                              The SURVEYMEANS Procedure
+
+     Data Summary
+
+     Number of Strata                    2
+     Number of Clusters                  4
+     Number of Observations              60
+     Sum of Weights                      1065000
+
+Statistics
+                                                                     95% CL for Mean
+Variable                N            Mean  Std Error of Mean
+--------------------------------------------------------------------------------------------
+Total                  60     1081.889915          13.425100      1024.12637      1139.65346
+--------------------------------------------------------------------------------------------
+
+Statistics for in_samp Domains
+                                                                                   95% CL for Mean
+     in_samp  Variable                N            Mean  Std Error of Mean
+----------------------------------------------------------------------------------------------------------
+        0.No  Total                  16     1091.096577          36.946157       621.65114      1560.54202
+       1.Yes  Total                  44     1078.312881          10.814252      1031.78291      1124.84285
+----------------------------------------------------------------------------------------------------------
+
+Statistics for in_samp*dep_cat Domains
+                                                                                                              95% CL for Mean
+     in_samp                    dep_cat  Variable                N            Mean  Std Error of Mean
+-------------------------------------------------------------------------------------------------------------------------------------
+        0.No            1.No depression  Total                   6     1016.181964           0.000000      1016.18196      1016.18196
+        0.No  2.Unrecognized depression  Total                   4     1040.947714         223.195004     -1795.01370      3876.90913
+        0.No   4.Symptomatic depression  Total                   6     1193.690172           0.000000      1193.69017      1193.69017
+       1.Yes            1.No depression  Total                  14     1012.366513          29.953403       883.48742      1141.24560
+       1.Yes  2.Unrecognized depression  Total                   8      967.043571           0.786214       957.05377       977.03337
+       1.Yes  3.Asymptomatic depression  Total                   8     1272.480213          70.724925       968.17542      1576.78501
+       1.Yes   4.Symptomatic depression  Total                  14     1083.342808          76.974301       752.14912      1414.53650
+-------------------------------------------------------------------------------------------------------------------------------------
+
+Statistics for in_samp*dep_cat*Year_cat Domains
+                                                                                                                            95% CL for Mean
+     in_samp                    dep_cat      Year_cat  Variable                N            Mean  Std Error of Mean
+---------------------------------------------------------------------------------------------------------------------------------------------------
+        0.No            1.No depression   1.2004/2005  Total                   6     1016.181964           0.000000      1016.18196      1016.18196
+        0.No  2.Unrecognized depression   1.2004/2005  Total                   4     1040.947714         223.195004     -1795.01370      3876.90913
+        0.No   4.Symptomatic depression   1.2004/2005  Total                   6     1193.690172           0.000000      1193.69017      1193.69017
+       1.Yes            1.No depression   1.2004/2005  Total                  14     1012.366513          29.953403       883.48742      1141.24560
+       1.Yes  2.Unrecognized depression   1.2004/2005  Total                   8      967.043571           0.786214       957.05377       977.03337
+       1.Yes  3.Asymptomatic depression   1.2004/2005  Total                   8     1272.480213          70.724925       968.17542      1576.78501
+       1.Yes   4.Symptomatic depression   1.2004/2005  Total                  14     1083.342808          76.974301       752.14912      1414.53650
+---------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+
+                                                                  The Jenner System                           11:30 Wednesday, December 16, 2026     5
+
+
+                                                              The SURVEYMEANS Procedure
+
+     Data Summary
+
+     Number of Strata                    2
+     Number of Clusters                  4
+     Number of Observations              60
+     Sum of Weights                      1065000
+
+Statistics
+                                                                     95% CL for Mean
+Variable                N            Mean  Std Error of Mean
+--------------------------------------------------------------------------------------------
+Total                  60     1081.889915          13.425100      1024.12637      1139.65346
+--------------------------------------------------------------------------------------------
+
+Statistics for in_samp*dep_cat*Year_cat Domains
+                                                                                                                            95% CL for Mean
+     in_samp                    dep_cat      Year_cat  Variable                N            Mean  Std Error of Mean
+---------------------------------------------------------------------------------------------------------------------------------------------------
+        0.No            1.No depression   1.2004/2005  Total                   6     1016.181964           0.000000      1016.18196      1016.18196
+        0.No  2.Unrecognized depression   1.2004/2005  Total                   4     1040.947714         223.195004     -1795.01370      3876.90913
+        0.No   4.Symptomatic depression   1.2004/2005  Total                   6     1193.690172           0.000000      1193.69017      1193.69017
+       1.Yes            1.No depression   1.2004/2005  Total                  14     1012.366513          29.953403       883.48742      1141.24560
+       1.Yes  2.Unrecognized depression   1.2004/2005  Total                   8      967.043571           0.786214       957.05377       977.03337
+       1.Yes  3.Asymptomatic depression   1.2004/2005  Total                   8     1272.480213          70.724925       968.17542      1576.78501
+       1.Yes   4.Symptomatic depression   1.2004/2005  Total                  14     1083.342808          76.974301       752.14912      1414.53650
+---------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+
+                                                                  The Jenner System                           11:30 Wednesday, December 16, 2026     6
+
+                                 in_                                          Var                                                                Upper
+Obs  DomainLabel                samp                    dep_cat     Year_cat  Name              N          Mean        StdErr  LowerCLMean      CLMean
+
+ 1   in_samp*dep_cat*Year_cat   0.No            1.No depression  1.2004/2005  Total             6   1016.181964      0.000000   1016.18196  1016.18196
+ 2   in_samp*dep_cat*Year_cat   0.No  2.Unrecognized depression  1.2004/2005  Total             4   1040.947714    223.195004  -1795.01370  3876.90913
+ 3   in_samp*dep_cat*Year_cat   0.No   4.Symptomatic depression  1.2004/2005  Total             6   1193.690172      0.000000   1193.69017  1193.69017
+ 4   in_samp*dep_cat*Year_cat  1.Yes            1.No depression  1.2004/2005  Total            14   1012.366513     29.953403    883.48742  1141.24560
+ 5   in_samp*dep_cat*Year_cat  1.Yes  2.Unrecognized depression  1.2004/2005  Total             8    967.043571      0.786214    957.05377   977.03337
+ 6   in_samp*dep_cat*Year_cat  1.Yes  3.Asymptomatic depression  1.2004/2005  Total             8   1272.480213     70.724925    968.17542  1576.78501
+ 7   in_samp*dep_cat*Year_cat  1.Yes   4.Symptomatic depression  1.2004/2005  Total            14   1083.342808     76.974301    752.14912  1414.53650
+

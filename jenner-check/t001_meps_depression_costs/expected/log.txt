@@ -1,0 +1,846 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* sample stand-in for the MEPS public-use files the script reads from library MEPS */
+5          options dlcreatedir;
+6          libname meps "./meps_sample";
+NOTE: Library MEPS was created.
+NOTE: Libref MEPS was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_9af3bc0cfaf142efae4f1999b20b72f0/meps_sample
+7          %macro mkmeps;
+8            %do y=2004 %to 2005;
+9              %let yy=%substr(&y,3,2);
+10             %if &y = 2004 %then %let ed=EDUCYEAR; %else %let ed=EDUCYR;
+11             %if &y >= 2007 %then %let a=X; %else %let a=X53;
+12             data meps.full_&y;
+13               do i=1 to 30;
+14                 DUPERSID=put(&y*1000+i,z7.);
+15                 AGE&yy.X = 15 + mod(i*7,60);
+16                 SEX = 1+mod(i,2);
+17                 RACETHNX = 1+mod(i,4);
+18                 MARRY&yy.X = 1+mod(i,5);
+19                 &ed. = 6 + mod(i*3,11);
+20                 INSCOV&yy = 1+mod(i,3);
+21                 MSA&yy = mod(i,2);
+22                 REGION&yy = 1+mod(i,4);
+23                 POVCAT&yy = 1+mod(i,5);
+24                 HIBPD&a. = 1+mod(i,2);
+25                 CHDD&a. = 1+(mod(i,7)=0);
+26                 ANGID&a. = 1+(mod(i,11)=0);
+27                 MID&a. = 1+(mod(i,13)=0);
+28                 OHRTD&a. = 1+(mod(i,9)=0);
+29                 STRKD&a. = 1+(mod(i,8)=0);
+30                 EMPHD&a. = 1+(mod(i,10)=0);
+31                 JTPAIN53 = 1+mod(i,2);
+32                 ARTHD&a. = 1+(mod(i,3)=0);
+33                 ASTHD&a. = 1+(mod(i,5)=0);
+34                 DIABD&a. = 1+(mod(i,4)=0);
+35                 ENDRFY&yy = &y + (mod(i,2)=0 and &y<2011)*0;
+36                 PHQ242 = mod(i,7);
+37                 PERWT&yy.F = 10000 + i*500;
+38                 VARPSU = 1+mod(floor(i/2),2);
+39                 VARSTR = 1000+mod(i,2);
+40                 output;
+41               end;
+42               drop i;
+43             run;
+44             data meps.cond_&y;
+45               do i=1 to 30;
+46                 DUPERSID=put(&y*1000+i,z7.);
+47                 ICD9CODX = 250; output;
+48                 if mod(i,3)=0 then do; ICD9CODX = 296; output; end;
+49                 if mod(i,5)=0 then do; ICD9CODX = 311; output; end;
+50               end;
+51               drop i;
+52             run;
+53             %let ex1=ob; %let ex2=op; %let ex3=er; %let ex4=ip; %let ex5=rx; %let ex6=dv; %let ex7=hh; %let ex8=om;
+54             %do c=1 %to 8;
+55               data meps.&&ex&c.._&y;
+56                 do i=1 to 30;
+57                   if mod(i+&c,3)>0 then do;
+58                     DUPERSID=put(&y*1000+i,z7.);
+59                     &&ex&c..XP&yy.X = 25*&c + i*3;
+60                     output;
+61                   end;
+62                 end;
+63                 drop i;
+64               run;
+65             %end;
+66           %end;
+67         %mend mkmeps;
+68         %mkmeps
+69
+70         /* the domain plots are not needed for the captured run */
+
+NOTE: The data set MEPS.FULL_2004 has 30 observations and 26 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: The data set MEPS.COND_2004 has 46 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: The data set MEPS.OB_2004 has 20 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: The data set MEPS.OP_2004 has 20 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: The data set MEPS.ER_2004 has 20 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: The data set MEPS.IP_2004 has 20 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: The data set MEPS.RX_2004 has 20 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: The data set MEPS.DV_2004 has 20 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: The data set MEPS.HH_2004 has 20 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: The data set MEPS.OM_2004 has 20 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: The data set MEPS.FULL_2005 has 30 observations and 26 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: The data set MEPS.COND_2005 has 46 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: The data set MEPS.OB_2005 has 20 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: The data set MEPS.OP_2005 has 20 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: The data set MEPS.ER_2005 has 20 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: The data set MEPS.IP_2005 has 20 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: The data set MEPS.RX_2005 has 20 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: The data set MEPS.DV_2005 has 20 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: The data set MEPS.HH_2005 has 20 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: The data set MEPS.OM_2005 has 20 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+71         ods graphics off;
+NOTE: ODS Graphics is OFF.
+72
+73         options compress=yes linesize=150;
+NOTE: Option COMPRESS changed to YES.
+NOTE: Option LINESIZE changed to 150.
+74
+75         %let mepsdata=./meps_sample;
+76
+77         libname meps "&mepsdata";
+NOTE: Libref MEPS was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_9af3bc0cfaf142efae4f1999b20b72f0/meps_sample
+78         libname output "./output_sample";
+NOTE: Library OUTPUT was created.
+NOTE: Libref OUTPUT was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_9af3bc0cfaf142efae4f1999b20b72f0/output_sample
+79
+80         /* macros to read in 8 kinds of expenditures in seperated expenses files */
+81         %let ex1=ob;
+82         %let ex2=op;
+83         %let ex3=er;
+84         %let ex4=ip;
+85         %let ex5=rx;
+86         %let ex6=dv;
+87         %let ex7=hh;
+88         %let ex8=om;
+89
+90         /* macros to adjust the 2004�C2011 medical costs to a common 2014 dollar value using the Consumer Price Index provided by the US Bureau of Labor Statistics (http://data.bls.gov/cgi-bin/cpicalc.pl). */
+91         %let adexp2004=1.243;
+92         %let adexp2005=1.203;
+93         %let adexp2006=1.165;
+94         %let adexp2007=1.133;
+95         %let adexp2008=1.088;
+96         %let adexp2009=1.096;
+97         %let adexp2010=1.077;
+98         %let adexp2011=1.044;
+99
+100        /* macro to loop through all years from 2004 to 2011 */
+101        %macro do_year (begyr,endyr);
+102          %do yr4=&begyr %to &endyr;
+103          %let yr = %substr(&yr4, 3 ,2);
+104
+105        /* formats for raw and derived vars */
+106          proc format;
+107        	 value Age_cat 0='0.No' 1='1.0-17' 2="2.18-44" 3="3.45-64" 4="4.65-85";
+108        	 value Gender 1="1.Male" 2='2.Female';
+109        	 value Race 1='1. Hispanic' 2='2.Black-Not Hispanic' 3='3.Asian-Not Hispanic' 4='4.Other Race/Not Hispanic';
+110        	 value Marital_stat 1="1.Married" 2="2.Non-married" 3="3.Never married";
+111        	 value Edu_cat 1="1.< High school" 2="2.High school" 3="3.College or more";
+112        	 value Insurance 1="1.Private" 2="2.Public" 3="3.Uninsured";
+113        	 value MSA 0="0.No_MSA" 1="1.MSA";
+114        	 value Region 1='1.Northeast' 2='2.Midwest' 3='3.South' 4='4.West';
+115           value Econ_stat 1='1.Poor/Near Poor' 2='2.Low-income' 3='3.Middle-income' 4='4.High-income';
+116           value Hypertension 0='0.NO' 1='1.Yes';
+117           value CVD 0='0.NO' 1='1.Yes';
+118           value Stroke 0='0.NO' 1='1.Yes';
+119           value Emphysema 0='0.NO' 1='1.Yes';
+120           value Joint_pain 0='0.NO' 1='1.Yes';
+121           value Arthritis 0='0.NO' 1='1.Yes';
+122           value Asthma 0='0.NO' 1='1.Yes';
+123        	 value Year_cat 1='1.2004/2005' 2='2.2006/2007' 3='3.2008/2009' 4='4.2010/2011';
+124        	 value dep_cat 1="1.No depression" 2="2.Unrecognized depression" 3="3.Asymptomatic depression" 4="4.Symptomatic depression";
+125           value in_samp 0='0.No' 1='1.Yes';
+126           value adj_exp 1='Office-Based' 2='Outpatient'   3='Emergency Room Visit' 4='Inpatient'
+127                         5='Prescription' 6='Dental Visit' 7='Home Health'          8='Other';
+128          run;
+129
+130        /* macros to deal with variables with different names in different years */
+131          %if &yr4  = 2004 %then %let ed=EDUCYEAR;
+132          %else %let ed=EDUCYR;
+133
+134          %if &yr4 >= 2007 %then %let a=X;
+135          %else %let a=X53;
+136
+137          data full_&yr4.      (keep = DUPERSID Age_cat Gender Race Marital_stat Edu_cat Insurance MSA Region Econ_stat
+138          	                           Hypertension CVD Stroke Emphysema Joint_pain Arthritis Asthma
+139          	                           Year_cat dep_cat in_samp PHQ242
+140          	                           PERWT VARPSU VARSTR ) ;
+141        	 set meps.full_&yr4. (keep = DUPERSID AGE&yr.X SEX RACETHNX MARRY&yr.X &ed. INSCOV&yr MSA&yr REGION&yr POVCAT&yr
+142        	                             HIBPD&a. CHDD&a. ANGID&a. MID&a. OHRTD&a. STRKD&a. EMPHD&a. JTPAIN53 ARTHD&a. ASTHD&a. DIABD&a.
+143          	                           ENDRFY&yr PHQ242
+144          	                           PERWT&yr.F VARPSU VARSTR );
+145            /* Recodes */
+146           if     AGE&yr.X=-1  then Age_cat=0;
+147           if  0<=AGE&yr.X<=17 then Age_cat=1;
+148           if 18<=AGE&yr.X<=44 then Age_cat=2;
+149         	 if 45<=AGE&yr.X<=64 then Age_cat=3;
+150        	 if 65<=AGE&yr.X<=85 then Age_cat=4;
+151
+152        	 if MARRY&yr.X=1          then Marital_stat=1;
+153        	 if MARRY&yr.X in (2,3,4) then Marital_stat=2;
+154        	 if MARRY&yr.X=5          then Marital_stat=3;
+155
+156        	 if  0<=&ed.<=8  then Edu_cat=1;
+157        	 if  9<=&ed.<=13 then Edu_cat=2;
+158        	 if 14<=&ed.<=16 then Edu_cat=3;
+159
+160        	 if POVCAT&yr in (1,2) then Econ_stat=1;
+161        	 if POVCAT&yr=3        then Econ_stat=2;
+162        	 if POVCAT&yr=4        then Econ_stat=3;
+163        	 if POVCAT&yr=5        then Econ_stat=4;
+164
+165        	 if HIBPD&a.=1 then Hypertension=1;
+166        	 if HIBPD&a.=2 then Hypertension=0;
+167
+168        	 if CHDD&a.=1 | ANGID&a.=1 | MID&a.=1 | OHRTD&a.=1 then CVD=1;
+169        	 if CHDD&a.=2 & ANGID&a.=2 & MID&a.=2 & OHRTD&a.=2 then CVD=0;
+170
+171        	 if STRKD&a.=1 then Stroke=1;
+172        	 if STRKD&a.=2 then Stroke=0;
+173
+174        	 if EMPHD&a.=1 then Emphysema=1;
+175        	 if EMPHD&a.=2 then Emphysema=0;
+176
+177        	 if JTPAIN53=1 then Joint_pain=1;
+178        	 if JTPAIN53=2 then Joint_pain=0;
+179
+180        	 if ARTHD&a.=1 then Arthritis=1;
+181        	 if ARTHD&a.=2 then Arthritis=0;
+182
+183        	 if ASTHD&a.=1 then Asthma=1;
+184        	 if ASTHD&a.=2 then Asthma=0;
+185
+186        	 if ENDRFY&yr in (2004,2005) then Year_cat=1;
+187        	 if ENDRFY&yr in (2006,2007) then Year_cat=2;
+188        	 if ENDRFY&yr in (2008,2009) then Year_cat=3;
+189        	 if ENDRFY&yr in (2010,2011) then Year_cat=4;
+190
+191          	/* Define the in-sample observations */
+192        	 if DIABD&a.=1 and not missing(DIABD&a.) and AGE&yr.X>=18 and not missing(AGE&yr.X) /* this just keeps adults(age>=18) with diabetes in sample */
+193        	 and RACETHNX >=0 and not missing(RACETHNX)/* and just keeps not missing values in sample */
+194        	 and MARRY&yr.X >=0 and not missing(MARRY&yr.X)
+195        	 and &ed. >=0 and not missing(&ed.)
+196        	 and INSCOV&yr. >=0 and not missing(INSCOV&yr.)
+197        	 and MSA&yr >=0 and not missing(MSA&yr)
+198        	 and REGION&yr >=0 and not missing(REGION&yr)
+199        	 and POVCAT&yr >=0 and not missing(POVCAT&yr)
+200        	 and HIBPD&a. >=0 and not missing(HIBPD&a.)
+201        	 and CHDD&a. >=0  and not missing(CHDD&a.)
+202        	 and ANGID&a. >=0 and not missing(ANGID&a.)
+203        	 and MID&a. >=0   and not missing(MID&a.)
+204        	 and OHRTD&a. >=0 and not missing(OHRTD&a.)
+205        	 and STRKD&a. >=0 and not missing(STRKD&a.)
+206        	 and EMPHD&a. >=0 and not missing(EMPHD&a.)
+207        	 and JTPAIN53 >=0 and not missing(JTPAIN53)
+208        	 and STRKD&a. >=0 and not missing(STRKD&a.)
+209        	 and ARTHD&a. >=0 and not missing(ARTHD&a.)
+210        	 and STRKD&a. >=0 and not missing(STRKD&a.)
+211        	 and EMPHD&a. >=0 and not missing(EMPHD&a.)
+212        	 and JTPAIN53 >=0 and not missing(JTPAIN53)
+213        	 and ARTHD&a. >=0 and not missing(ARTHD&a.)
+214        	 and ASTHD&a. >=0 and not missing(ASTHD&a.)
+215        	 then in_samp=1;
+216           else in_samp=0;
+217
+218           /* Rename the variables so that for each year they have consistent names */
+219        	 Gender = sex;
+220        	 Region = REGION&yr;
+221        	 Insurance = INSCOV&yr;
+222        	 MSA = MSA&yr;
+223        	 PERWT= PERWT&yr.F;
+224        	 Race = RACETHNX;
+225
+226        	 format Age_cat Age_cat.  Region Region.   MSA MSA.   Gender Gender.   Race Race.  Insurance Insurance. Marital_stat Marital_stat. Edu_cat Edu_cat. Econ_stat Econ_stat.
+227        	        Hypertension Hypertension. CVD CVD. Stroke Stroke.  Emphysema Emphysema. Joint_pain Joint_pain. Arthritis Arthritis. Asthma Asthma.
+228        	        Year_cat Year_cat. in_samp in_samp.;
+229          run;
+230           /* Read in 2004-2011 Medical Conditions Files and set flag for depression, 0=No 1=Yes*/
+231          data cond_&yr4(keep = dupersid dep_flag);
+232          	 set meps.cond_&yr4. (keep= ICD9CODX DUPERSID);
+233          	 if ICD9CODX not in (296,300,309,311) then dep_flag=0;
+234          	 if ICD9CODX     in (296,300,309,311) then dep_flag=1;
+235          run;
+236
+237          /* Sum depression flags as the criteria for whether the patients have depression and to prevent the duplication of dupersid when do the merge step */
+238          proc sql;
+239          	create table cond_&yr4._dep as
+240              	select distinct dupersid, sum(dep_flag) as dep
+241              	from cond_&yr4.
+242              	group by dupersid;
+243            run;
+244
+245          proc sort data= full_&yr4.;
+246        	   by dupersid;
+247          run;
+248
+249          proc sort data= cond_&yr4._dep;
+250        	   by dupersid;
+251          run;
+252
+253          /* Read in 2004-2011 eight kinds of expenditure Files and adjust them to 2014 value*/
+254          %do c=1 %to 8;
+255          	proc sql;
+256          	create table ex_&&ex&c.._&yr4 as
+257              	select distinct dupersid, sum(&&ex&c..XP&yr.X)*&&adexp&yr4.. as adj_&&ex&c..
+258              	from meps.&&ex&c.._&yr4.
+259              	group by dupersid;
+260            run;
+261        	%end;
+262
+263        	data ex_Total_&yr4.;
+264        	   merge ex_ob_&yr4. ex_er_&yr4. ex_ip_&yr4. ex_rx_&yr4.
+265        	   			 ex_dv_&yr4. ex_op_&yr4. ex_hh_&yr4. ex_om_&yr4.;
+266        	   by dupersid;
+267        	run;
+268
+269          /* Merge the full-year, condition and expendture files together and calculate Totalal expenditure(the sum of 8 different expenses) */
+270          data final_&yr4.;
+271             merge full_&yr4. cond_&yr4._dep ex_Total_&yr4.;
+272             by dupersid;
+273             if dep<=0 & PHQ242<3  then dep_cat=1;
+274             if dep<=0 & PHQ242>=3 then dep_cat=2;
+275             if dep>0  & PHQ242<3  then dep_cat=3;
+276             if dep>0  & PHQ242>=3 then dep_cat=4;
+277             format dep_cat dep_cat.;
+278             %do c=1 %to 8;
+279        	   			 if adj_&&ex&c.. = . then adj_&&ex&c.. = 0;
+280        		 %end;
+281        		 if dep =. then dep=0;
+282        		 Total=adj_ob + adj_er + adj_ip + adj_rx + adj_dv + adj_op + adj_hh + adj_om;
+283        		 format dep_cat dep_cat.;
+284          run;
+285
+286         %end;
+287
+288        %mend do_year;
+289
+290        %do_year (begyr=2004, endyr=2005);
+NOTE: Format AGE_CAT has been output.
+NOTE: Format GENDER has been output.
+NOTE: Format RACE has been output.
+NOTE: Format MARITAL_STAT has been output.
+NOTE: Format EDU_CAT has been output.
+NOTE: Format INSURANCE has been output.
+NOTE: Format MSA has been output.
+NOTE: Format REGION has been output.
+NOTE: Format ECON_STAT has been output.
+NOTE: Format HYPERTENSION has been output.
+NOTE: Format CVD has been output.
+NOTE: Format STROKE has been output.
+NOTE: Format EMPHYSEMA has been output.
+NOTE: Format JOINT_PAIN has been output.
+NOTE: Format ARTHRITIS has been output.
+NOTE: Format ASTHMA has been output.
+NOTE: Format YEAR_CAT has been output.
+NOTE: Format DEP_CAT has been output.
+NOTE: Format IN_SAMP has been output.
+NOTE: Format ADJ_EXP has been output.
+NOTE: PROCEDURE FORMAT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+WARNING: The variable dep_cat in the DROP, KEEP, or RENAME list has never been referenced.
+
+NOTE: There were 30 observations read from the data set MEPS.FULL_2004.
+NOTE: The data set WORK.FULL_2004 has 30 observations and 23 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 46 observations read from the data set MEPS.COND_2004.
+NOTE: The data set WORK.COND_2004 has 46 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: Table WORK.COND_2004_DEP created, with 30 rows and 2 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+NOTE: There were 30 observations read from the data set WORK.FULL_2004.
+NOTE: The data set WORK.FULL_2004 has 30 observations and 23 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: There were 30 observations read from the data set WORK.COND_2004_DEP.
+NOTE: The data set WORK.COND_2004_DEP has 30 observations and 2 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: Table WORK.EX_OB_2004 created, with 20 rows and 2 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: Table WORK.EX_OP_2004 created, with 20 rows and 2 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: Table WORK.EX_ER_2004 created, with 20 rows and 2 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: Table WORK.EX_IP_2004 created, with 20 rows and 2 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: Table WORK.EX_RX_2004 created, with 20 rows and 2 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: Table WORK.EX_DV_2004 created, with 20 rows and 2 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: Table WORK.EX_HH_2004 created, with 20 rows and 2 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: Table WORK.EX_OM_2004 created, with 20 rows and 2 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 20 observations read from the data set WORK.EX_OB_2004.
+NOTE: There were 20 observations read from the data set WORK.EX_ER_2004.
+NOTE: There were 20 observations read from the data set WORK.EX_IP_2004.
+NOTE: There were 20 observations read from the data set WORK.EX_RX_2004.
+NOTE: There were 20 observations read from the data set WORK.EX_DV_2004.
+NOTE: There were 20 observations read from the data set WORK.EX_OP_2004.
+NOTE: There were 20 observations read from the data set WORK.EX_HH_2004.
+NOTE: There were 20 observations read from the data set WORK.EX_OM_2004.
+NOTE: The data set WORK.EX_TOTAL_2004 has 30 observations and 9 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.04 seconds
+      cpu time            0.04 seconds
+      
+
+
+NOTE: There were 30 observations read from the data set WORK.FULL_2004.
+NOTE: There were 30 observations read from the data set WORK.COND_2004_DEP.
+NOTE: There were 30 observations read from the data set WORK.EX_TOTAL_2004.
+NOTE: The data set WORK.FINAL_2004 has 30 observations and 34 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+NOTE: Format AGE_CAT has been output.
+NOTE: Format GENDER has been output.
+NOTE: Format RACE has been output.
+NOTE: Format MARITAL_STAT has been output.
+NOTE: Format EDU_CAT has been output.
+NOTE: Format INSURANCE has been output.
+NOTE: Format MSA has been output.
+NOTE: Format REGION has been output.
+NOTE: Format ECON_STAT has been output.
+NOTE: Format HYPERTENSION has been output.
+NOTE: Format CVD has been output.
+NOTE: Format STROKE has been output.
+NOTE: Format EMPHYSEMA has been output.
+NOTE: Format JOINT_PAIN has been output.
+NOTE: Format ARTHRITIS has been output.
+NOTE: Format ASTHMA has been output.
+NOTE: Format YEAR_CAT has been output.
+NOTE: Format DEP_CAT has been output.
+NOTE: Format IN_SAMP has been output.
+NOTE: Format ADJ_EXP has been output.
+NOTE: PROCEDURE FORMAT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+WARNING: The variable dep_cat in the DROP, KEEP, or RENAME list has never been referenced.
+
+NOTE: There were 30 observations read from the data set MEPS.FULL_2005.
+NOTE: The data set WORK.FULL_2005 has 30 observations and 23 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 46 observations read from the data set MEPS.COND_2005.
+NOTE: The data set WORK.COND_2005 has 46 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: Table WORK.COND_2005_DEP created, with 30 rows and 2 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: There were 30 observations read from the data set WORK.FULL_2005.
+NOTE: The data set WORK.FULL_2005 has 30 observations and 23 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: There were 30 observations read from the data set WORK.COND_2005_DEP.
+NOTE: The data set WORK.COND_2005_DEP has 30 observations and 2 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: Table WORK.EX_OB_2005 created, with 20 rows and 2 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: Table WORK.EX_OP_2005 created, with 20 rows and 2 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: Table WORK.EX_ER_2005 created, with 20 rows and 2 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: Table WORK.EX_IP_2005 created, with 20 rows and 2 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: Table WORK.EX_RX_2005 created, with 20 rows and 2 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: Table WORK.EX_DV_2005 created, with 20 rows and 2 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: Table WORK.EX_HH_2005 created, with 20 rows and 2 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: Table WORK.EX_OM_2005 created, with 20 rows and 2 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 20 observations read from the data set WORK.EX_OB_2005.
+NOTE: There were 20 observations read from the data set WORK.EX_ER_2005.
+NOTE: There were 20 observations read from the data set WORK.EX_IP_2005.
+NOTE: There were 20 observations read from the data set WORK.EX_RX_2005.
+NOTE: There were 20 observations read from the data set WORK.EX_DV_2005.
+NOTE: There were 20 observations read from the data set WORK.EX_OP_2005.
+NOTE: There were 20 observations read from the data set WORK.EX_HH_2005.
+NOTE: There were 20 observations read from the data set WORK.EX_OM_2005.
+NOTE: The data set WORK.EX_TOTAL_2005 has 30 observations and 9 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.04 seconds
+      cpu time            0.04 seconds
+      
+
+
+NOTE: There were 30 observations read from the data set WORK.FULL_2005.
+NOTE: There were 30 observations read from the data set WORK.COND_2005_DEP.
+NOTE: There were 30 observations read from the data set WORK.EX_TOTAL_2005.
+NOTE: The data set WORK.FINAL_2005 has 30 observations and 34 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+291
+292        data final;
+293          	set final_: ;
+294          	if Total>0 then prob_flag=1;
+295          	else prob_flag=0;
+296          run;
+
+NOTE: There were 30 observations read from the data set WORK.FINAL_2004.
+NOTE: There were 30 observations read from the data set WORK.FINAL_2005.
+NOTE: The data set WORK.FINAL has 60 observations and 35 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+297
+298        proc print data=final (obs=19);
+299        run;
+
+NOTE: There were 19 observations read from the data set WORK.FINAL.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+300
+301        proc print data=ex_ob_2004 (obs=19);
+302        run;
+
+NOTE: There were 19 observations read from the data set WORK.EX_OB_2004.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+303
+304        ods trace on;
+305
+306        proc surveyfreq data=final /*alpha=0.1 lclm uclm*/;
+307        	  cluster VARPSU;
+308        	  strata VARSTR;
+309        	  weight PERWT;
+310        	  table in_samp*(Age_cat Gender Race Marital_stat Edu_cat Insurance MSA Region Econ_stat
+311          	               Hypertension CVD Stroke Emphysema Joint_pain Arthritis Asthma Year_cat)*dep_cat;
+312        run;
+NOTE: PROCEDURE SURVEYFREQ used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+313
+314        ods trace off;
+315
+316         /* Calculate Totalal Healthcare Expenditures (Mean and 95 % CI) by Depression Category Among Adults with Diabetes (Reported in 2014 Dollars)*/
+317        ods trace on;
+318
+319        ods output domain=tol_expen_means;
+320        proc surveymeans data=final  ALPHA=0.05 ;
+321           cluster VARPSU;
+322           strata VARSTR;
+323           weight PERWT;
+324           domain in_samp in_samp*dep_cat in_samp*dep_cat*year_cat;
+325           class dep_cat;
+326           var Total;
+327           run;
+NOTE: The data set WORK.TOL_EXPEN_MEANS has 16 observations and 10 variables.
+Output Added:
+-------------
+Name:       Summary
+Label:      Data Summary
+Path:       Surveymeans.Summary
+-------------
+Output Added:
+-------------
+Name:       Domain
+Label:      Domain Analysis
+Path:       Surveymeans.Domain
+-------------
+Output Added:
+-------------
+Name:       Domain
+Label:      Domain Analysis
+Path:       Surveymeans.Domain
+-------------
+Output Added:
+-------------
+Name:       Domain
+Label:      Domain Analysis
+Path:       Surveymeans.Domain
+-------------
+Output Added:
+-------------
+Name:       Statistics
+Label:      Statistics
+Path:       Surveymeans.Statistics
+-------------
+NOTE: PROCEDURE SURVEYMEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+328
+329        ods trace off;
+330
+331        ods output domain=tol_means;
+332        proc surveymeans data=final  ALPHA=0.05 ;
+333           cluster VARPSU;
+334           strata VARSTR;
+335           weight PERWT;
+336           domain in_samp*dep_cat*year_cat;
+337           class dep_cat;
+338           var Total;
+339           run;
+NOTE: The data set WORK.TOL_MEANS has 7 observations and 10 variables.
+NOTE: PROCEDURE SURVEYMEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+340        ods output close;
+NOTE: ODS OUTPUT: All output destinations closed.
+341
+342        proc print data=tol_means;
+343        run;
+
+NOTE: There were 7 observations read from the data set WORK.TOL_MEANS.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

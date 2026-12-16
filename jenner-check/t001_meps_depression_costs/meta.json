@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_meps_depression_costs",
+  "source_file": "Final_project.sas",
+  "source_blob_sha": "e65802eb13a2ead8dd50bffa64f90b40e4c19bbc",
+  "source_commit": "4d0e7c548217d9e4213d107a06ba7c4493075b63",
+  "notes": "Lines 1-271 of Final_project.sas (data build macro, SURVEYFREQ, SURVEYMEANS). MEPS libname redirected to a small sample built in autoexec.sas; do_year call limited to 2004-2005; ODS HTML file lines removed."
+}
